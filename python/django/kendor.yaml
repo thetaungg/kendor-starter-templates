@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# A Django app on PostgreSQL. PostgreSQL runs inside the sandbox and starts before the install, which
+# runs the migrations (the second one adds two todos). Settings read the DB_* variables Kendor sets, and
+# allow the preview's host and origin. Tests run on pytest-django against a test database of their own.
+version: 1
+runtime:
+  type: python
+  version: "3.13"
+databases:
+  - type: postgres
+    version: "18"
+install:
+  commands:
+    - pip install --user -r requirements.txt
+    - python manage.py migrate --noinput
+services:
+  app:
+    dev:
+      command: python manage.py runserver $HOST:$PORT
+      port: 8000
+    test:
+      command: pytest --tap-stream
+preview:
+  service: app
+kendor:
+  category: Project
+  title: Django + PostgreSQL
+  entryFile: todos/views.py
+  order: 3
+  readonlyPaths:
+    - tests/

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# A Vue 3 app (TypeScript, Vite). The @kendordev/vite plugin in vite.config.ts makes the dev server and
+# hot reload work through the preview.
+version: 1
+runtime:
+  type: node
+  version: "24"
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      command: npx vite --port $PORT
+      port: 5173
+    test:
+      command: npx vitest run --reporter=tap-flat
+preview:
+  service: app
+# Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
+kendor:
+  category: Project
+  title: Vue (TypeScript)
+  entryFile: src/components/TodoList.vue
+  order: 7
+  readonlyPaths:
+    - test/

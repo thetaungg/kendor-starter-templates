@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# A Next.js app (App Router, TypeScript): a page, a client component and a route handler under
+# /api/todos. next.config.ts lets the preview's host load the dev server's assets and hot reload.
+version: 1
+runtime:
+  type: node
+  version: "24"
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      command: npx next dev --hostname $HOST --port $PORT
+      port: 3000
+    test:
+      command: npx vitest run --reporter=tap-flat
+preview:
+  service: app
+# Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
+kendor:
+  category: Project
+  title: Next.js (TypeScript)
+  entryFile: src/app/page.tsx
+  order: 6
+  readonlyPaths:
+    - test/

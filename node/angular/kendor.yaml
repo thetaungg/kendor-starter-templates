@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# An Angular app (standalone components, signals). angular.json lets the dev server accept the preview's
+# host; tests run on Vitest through `ng test`.
+version: 1
+runtime:
+  type: node
+  version: "24"
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      command: npx ng serve --host $HOST --port $PORT
+      port: 4200
+    test:
+      command: npx ng test --watch=false --reporters=tap-flat
+preview:
+  service: app
+# Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
+kendor:
+  category: Project
+  title: Angular
+  entryFile: src/app/todo-list.ts
+  order: 8
+  readonlyPaths:
+    - src/app/todos.spec.ts
+    - src/app/todo-list.spec.ts
