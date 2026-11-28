@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Express API with a RabbitMQ job queue. POST /api/jobs puts a job on the `jobs` queue and the worker in
+# the same process takes it off and acks it. RabbitMQ runs inside the sandbox and starts before the
+# install; the app reads RABBITMQ_URL, which Kendor sets. Every grade starts with an empty broker.
+version: 1
+runtime:
+  type: node
+  version: "22"
+databases:
+  - type: rabbitmq
+    version: "4.4"
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      # The folder, not the file: editors like Claude Code save by swapping the file, which a file watch loses.
+      command: node --watch-path=src src/server.js
+      port: 3000
+    test:
+      command: node --test
+preview:
+  service: app
+kendor:
+  category: Project
+  title: Express + RabbitMQ
+  entryFile: src/worker.js
+  order: 5
+  readonlyPaths:
+    - test/

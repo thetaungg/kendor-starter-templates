@@ -1,0 +1,13 @@
+{
+    "name": "node-mongodb",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch-path=src src/server.js",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "express": "^5.1.0",
+        "mongodb": "^7.9.1"
+    }
+}

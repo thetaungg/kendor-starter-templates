@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Express API on Redis 8: books are JSON documents, found through a Redis Query Engine index. Redis runs
+# inside the sandbox with its search and JSON modules, and starts before the install, which creates the
+# index and adds three books. The app reads REDIS_URL, which Kendor sets. Every grade starts with an empty
+# Redis and runs the install again, so tests see the same books each time.
+version: 1
+runtime:
+  type: node
+  version: "22"
+databases:
+  - type: redis
+    version: "8"
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+        - node src/seed.js
+    dev:
+      # The folder, not the file: editors like Claude Code save by swapping the file, which a file watch loses.
+      command: node --watch-path=src src/server.js
+      port: 3000
+    test:
+      command: node --test
+preview:
+  service: app
+kendor:
+  category: Project
+  title: Express + Redis 8 (search)
+  entryFile: src/app.js
+  order: 4
+  readonlyPaths:
+    - test/

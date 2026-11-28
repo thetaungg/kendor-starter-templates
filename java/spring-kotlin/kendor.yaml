@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Spring Boot web starter in Kotlin, built with Gradle (Kotlin DSL). Kotlin runs on the Java toolchain:
+# Gradle downloads the Kotlin compiler itself. The candidate builds endpoints in HelloController.kt; the
+# app runs behind the Kendor preview proxy on the sandbox port. Tests are JUnit 5 through kotlin-test,
+# Gradle's JUnit XML converted to TAP. The editor highlights Kotlin but has no Kotlin language server.
+version: 1
+runtime:
+  type: java
+  version: "21"
+services:
+  app:
+    install:
+      commands:
+        # Compiles once while the sandbox has network: the wrapper, Kotlin and every dependency download here.
+        - sh ./gradlew --no-daemon -q testClasses
+    dev:
+      # No file watcher: restart the app from the terminal panel after an edit.
+      command: SERVER_PORT=$PORT sh ./gradlew --no-daemon -q bootRun
+      port: 8080
+    test:
+      # Old reports go first so a failed build can't be scored from the last run. Gradle's output goes
+      # to stderr; only the TAP is scored.
+      command: rm -rf build/test-results/test; sh ./gradlew --no-daemon -q test --continue 1>&2; kendor-junit-tap 'build/test-results/test/*.xml'
+preview:
+  service: app
+kendor:
+  category: Project
+  title: Spring Boot (Kotlin)
+  entryFile: src/main/kotlin/com/example/demo/HelloController.kt
+  order: 1
+  gradeService: app
+  readonlyPaths:
+    - src/test/

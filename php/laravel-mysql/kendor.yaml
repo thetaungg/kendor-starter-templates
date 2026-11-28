@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Laravel 11 on MySQL 8.4, plus Vite for the frontend assets. MySQL runs inside the sandbox and starts
+# before the install, which migrates and seeds it. Kendor sets DB_CONNECTION, DB_HOST and the rest, and
+# real env wins over .env, so the app needs no database settings of its own. Every grade starts with an
+# empty database and runs the install again.
+#
+# npm lives on the `vite` service so PHP grading never pays for a Node install; Node joins PHP as a
+# toolchain for it.
+version: 1
+runtime:
+  type: php
+  version: "8.3"
+toolchains:
+  - type: node
+    version: "22"
+databases:
+  - type: mysql
+    version: "8.4"
+install:
+  commands:
+    - composer install --no-interaction --prefer-dist --no-progress
+    - php -r "file_exists('.env') || copy('.env.example', '.env');"
+    - php artisan key:generate --force
+    - php artisan migrate --force --seed
+services:
+  app:
+    dev:
+      command: php artisan serve --host $HOST --port $PORT
+      port: 8000
+    test:
+      command: ./vendor/bin/phpunit --log-junit /tmp/kendor-phpunit.xml
+  vite:
+    install:
+      commands:
+        - npm ci
+    dev:
+      command: npm run dev -- --port $PORT
+      port: 5173
+preview:
+  service: app
+kendor:
+  category: Project
+  title: Laravel 11 + MySQL
+  entryFile: routes/api.php
+  order: 2
+  readonlyPaths:
+    - tests/
+    - phpunit.xml

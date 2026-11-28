@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Spring Boot (Maven) with Apache Kafka. POST /api/orders publishes an event to the `orders` topic and a
+# listener in the same app consumes it. Kafka runs inside the sandbox and starts before the install;
+# Kendor sets SPRING_KAFKA_BOOTSTRAP_SERVERS, which Spring reads. Every grade starts with an empty broker.
+# The install runs the tests once with failures ignored: Surefire downloads its JUnit provider only when
+# tests run, and grading cuts the network first.
+version: 1
+runtime:
+  type: java
+  version: "21"
+databases:
+  - type: kafka
+    version: "4.4"
+services:
+  app:
+    install:
+      commands:
+        - mvn -B -q -Dmaven.test.failure.ignore=true test 1>&2 || true
+    dev:
+      # devtools restarts the app when a class changes; `mvn compile` in the terminal triggers it.
+      command: SERVER_PORT=$PORT mvn -B -q spring-boot:run
+      port: 8080
+    test:
+      # Old reports go first so a failed compile can't be scored from the last run. Maven's output goes
+      # to stderr; only the TAP is scored.
+      command: rm -rf target/surefire-reports; mvn -B -q test 1>&2; kendor-junit-tap 'target/surefire-reports/*.xml'
+preview:
+  service: app
+kendor:
+  category: Project
+  title: Spring Boot + Kafka
+  entryFile: src/main/java/com/example/demo/OrderController.java
+  order: 2
+  gradeService: app
+  readonlyPaths:
+    - src/test/

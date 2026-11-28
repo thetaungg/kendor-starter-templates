@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Express API on MongoDB. MongoDB runs inside the sandbox and starts before the install; db/seed.js fills
+# the `products` collection once. The app reads MONGODB_URI, which Kendor sets. Every grade starts with an
+# empty database and runs the seed again, so tests see the same documents each time.
+version: 1
+runtime:
+  type: node
+  version: "22"
+databases:
+  - type: mongodb
+    version: "8.0"
+    init: db/seed.js
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      # The folder, not the file: editors like Claude Code save by swapping the file, which a file watch loses.
+      command: node --watch-path=src src/server.js
+      port: 3000
+    test:
+      command: node --test
+preview:
+  service: app
+kendor:
+  category: Project
+  title: Express + MongoDB
+  entryFile: src/app.js
+  order: 3
+  readonlyPaths:
+    - test/

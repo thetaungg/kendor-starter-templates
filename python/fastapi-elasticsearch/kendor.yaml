@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# FastAPI search API on Elasticsearch 9. Elasticsearch runs inside the sandbox and starts before the
+# install, which adds the `articles` index and five articles. The app reads ELASTICSEARCH_URL, which
+# Kendor sets. The tests build an index of their own, so the articles you add don't change their results.
+# Every grade starts with an empty Elasticsearch.
+version: 1
+runtime:
+  type: python
+  version: "3.12"
+databases:
+  - type: elasticsearch
+    version: "9.5"
+install:
+  commands:
+    - pip install --user -r requirements.txt
+    - python seed.py
+services:
+  app:
+    dev:
+      # --reload (watchfiles, from uvicorn[standard]) so edits are reflected live in the preview.
+      command: uvicorn main:app --host $HOST --port $PORT --reload
+      port: 8000
+    test:
+      command: pytest --tap-stream
+preview:
+  service: app
+kendor:
+  category: Project
+  title: FastAPI + Elasticsearch
+  entryFile: main.py
+  order: 2
+  readonlyPaths:
+    - test_main.py
+    - conftest.py

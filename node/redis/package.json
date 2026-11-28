@@ -1,0 +1,14 @@
+{
+    "name": "node-redis-search",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch-path=src src/server.js",
+        "seed": "node src/seed.js",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "express": "^5.1.0",
+        "redis": "^6.4.0"
+    }
+}

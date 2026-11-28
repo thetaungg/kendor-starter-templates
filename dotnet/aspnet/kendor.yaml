@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# ASP.NET Core minimal API starter (C#, .NET 10). The candidate builds endpoints in src/Api/Program.cs;
+# the app runs behind the Kendor preview proxy on the sandbox port. Tests are xUnit with
+# WebApplicationFactory, their TRX reports converted to TAP. The install restores and builds once, while
+# the sandbox still has network.
+version: 1
+runtime:
+  type: dotnet
+  version: "10"
+services:
+  app:
+    install:
+      commands:
+        - dotnet build Api.slnx -nologo
+    dev:
+      # No file watcher: restart the app from the terminal panel after an edit.
+      command: dotnet run --project src/Api/Api.csproj -- --urls http://$HOST:$PORT
+      port: 8080
+    test:
+      # Old reports go first so a failed build can't be scored from the last run. The build's output
+      # goes to stderr; only the TAP is scored.
+      command: rm -rf /opt/kendor/scratch/dotnet-tests; dotnet test Api.slnx -nologo --logger trx --results-directory /opt/kendor/scratch/dotnet-tests 1>&2; kendor-junit-tap /opt/kendor/scratch/dotnet-tests
+preview:
+  service: app
+kendor:
+  category: Project
+  title: ASP.NET Core
+  entryFile: src/Api/Program.cs
+  order: 0
+  gradeService: app
+  readonlyPaths:
+    - tests/
