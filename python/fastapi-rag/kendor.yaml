@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# RAG API on FastAPI: questions about a help centre (docs/) are embedded with OpenAI, matched against
+# paragraphs stored in PostgreSQL with pgvector, and answered by Claude with citations. Postgres runs
+# inside the sandbox and starts before the install; db/schema.sql creates the table, and the install
+# embeds any paragraph not stored yet. Model calls go through Kendor's gateway on the organisation's
+# keys (`ai.app`). The tests use fake models and a table of their own, so they pass without a key.
+version: 1
+runtime:
+  type: python
+  version: "3.12"
+databases:
+  - type: postgres
+    version: "18"
+    init: db/schema.sql
+ai:
+  app: true
+install:
+  commands:
+    - pip install --user -r requirements.txt
+    - python index_docs.py
+services:
+  app:
+    dev:
+      # --reload (watchfiles, from uvicorn[standard]) so edits are reflected live in the preview.
+      command: uvicorn main:app --host $HOST --port $PORT --reload
+      port: 8000
+    test:
+      command: pytest --tap-stream
+preview:
+  service: app
+kendor:
+  category: Project
+  title: FastAPI + pgvector RAG
+  entryFile: main.py
+  order: 3
+  readonlyPaths:
+    - test_main.py
+    - conftest.py

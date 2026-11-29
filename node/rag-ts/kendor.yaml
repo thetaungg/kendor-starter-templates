@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# RAG API in TypeScript (Hono on Node, run straight from .ts): questions about a help centre (docs/) are
+# embedded with OpenAI, matched against paragraphs stored in PostgreSQL with pgvector, and answered by
+# Claude with citations. Postgres runs inside the sandbox and starts before the install; db/schema.sql
+# creates the table, and the install embeds any paragraph not stored yet. Model calls go through Kendor's
+# gateway on the organisation's keys (`ai.app`). The tests use fake models and a table of their own, so
+# they pass without a key.
+version: 1
+runtime:
+  type: node
+  version: "22"
+databases:
+  - type: postgres
+    version: "18"
+    init: db/schema.sql
+ai:
+  app: true
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+        - node src/index-docs.ts
+    dev:
+      # The folder, not the file: editors like Claude Code save by swapping the file, which a file watch loses.
+      command: node --watch-path=src src/server.ts
+      port: 3000
+    test:
+      command: node --test
+preview:
+  service: app
+kendor:
+  category: Project
+  title: TypeScript + pgvector RAG
+  entryFile: src/app.ts
+  order: 3
+  readonlyPaths:
+    - test/
