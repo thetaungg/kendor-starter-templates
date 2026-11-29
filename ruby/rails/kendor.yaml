@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# A Rails 8 app on PostgreSQL. PostgreSQL runs inside the sandbox and starts before the install, which
+# creates the database and adds two todos (db/seeds.rb). config/database.yml reads the DB_* variables
+# Kendor sets. Tests run on RSpec against a test database of their own, built from db/schema.rb.
+version: 1
+runtime:
+  type: ruby
+  version: "4.0"
+databases:
+  - type: postgres
+    version: "18"
+install:
+  commands:
+    - bundle install
+    # `ruby bin/rails`: a seeded or imported workspace can lose bin/rails's executable bit.
+    - ruby bin/rails db:prepare
+services:
+  app:
+    dev:
+      command: ruby bin/rails server -b $HOST -p $PORT
+      port: 3000
+    test:
+      # spec/rails_helper.rb prepares the test database itself.
+      command: bundle exec rspec --require /opt/kendor/rspec-tap.rb --format KendorTap
+preview:
+  service: app
+kendor:
+  category: Project
+  title: Rails + PostgreSQL
+  entryFile: app/controllers/todos_controller.rb
+  order: 0
+  readonlyPaths:
+    - spec/

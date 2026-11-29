@@ -1,0 +1,16 @@
+<h1>Todos</h1>
+
+<ul>
+  <% @todos.each do |todo| %>
+    <li class="<%= "done" if todo.done %>"><%= todo.title %></li>
+  <% end %>
+</ul>
+
+<%= form_with model: @todo, url: todos_path do |form| %>
+  <%= form.text_field :title, "aria-label": "New todo", required: true %>
+  <%= form.submit "Add" %>
+<% end %>
+
+<% if @todo.errors.any? %>
+  <p role="alert"><%= @todo.errors.full_messages.to_sentence %></p>
+<% end %>

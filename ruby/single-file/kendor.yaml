@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Single-file Ruby challenge starter. The candidate edits solution.rb; the hidden spec
+# (spec/solution_spec.rb) grades it with RSpec, which the Ruby toolchain preinstalls. No preview.
+version: 1
+runtime:
+  type: ruby
+  version: "4.0"
+services:
+  app:
+    test:
+      command: rspec --require /opt/kendor/rspec-tap.rb --format KendorTap
+kendor:
+  category: Project
+  type: SINGLE_FILE
+  title: Single file
+  entryFile: solution.rb
+  order: 10
+  gradeService: app
+  editablePaths:
+    - solution.rb
+  readonlyPaths:
+    - spec/solution_spec.rb

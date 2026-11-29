@@ -1,0 +1,22 @@
+# Kendor runs PostgreSQL inside the sandbox and sets the DB_* variables (and DATABASE_URL, which Rails
+# applies to the environment it runs in). Tests use a database of their own, so they never touch yours.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("DB_HOST", "127.0.0.1") %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+  username: <%= ENV.fetch("DB_USERNAME", "kendor") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "") %>
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("DB_DATABASE", "app") %>
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("DB_DATABASE", "app") %>_test
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("DB_DATABASE", "app") %>
