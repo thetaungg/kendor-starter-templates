@@ -1,7 +1,8 @@
 # PySpark
 
-A PySpark batch job in local mode. `jobs/daily_revenue.py` reads `data/orders.csv`, totals completed
-orders per day and country, and writes Parquet to `out/daily_revenue`.
+A PySpark batch job in local mode. It totals completed orders per day and country and writes Parquet.
+
+`jobs/daily_revenue.py` reads `data/orders.csv` and writes to `out/daily_revenue`.
 
 ```bash
 python -m jobs.daily_revenue
