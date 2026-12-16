@@ -1,0 +1,9 @@
+{
+  "IdentityProvider": { "token": "" },
+  "PasswordIdentityProvider": { "hashed_password": "" },
+  "ServerApp": {
+    "answer_yes": true,
+    "terminals_enabled": false,
+    "open_browser": false
+  }
+}

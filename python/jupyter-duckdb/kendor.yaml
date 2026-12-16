@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# A data analysis project: JupyterLab in the preview, pandas and DuckDB for the queries, matplotlib for
+# charts. The preview opens JupyterLab with no login (the preview address is private to the session),
+# its own terminals are off so every command runs in Kendor's recorded terminal, and a single Ctrl-C
+# (Kendor's Stop) shuts it down. Reusable code goes in analysis/, where the tests can reach it; the
+# Tests tab also runs every notebook in the project folder top to bottom.
+version: 1
+runtime:
+  type: python
+  version: "3.13"
+install:
+  commands:
+    - pip install --user -r requirements.txt
+services:
+  lab:
+    dev:
+      # .jupyter/ holds the settings: no login, no Jupyter terminals, one Ctrl-C stops it.
+      command: JUPYTER_CONFIG_DIR=.jupyter jupyter lab --ip $HOST --port $PORT
+      port: 8888
+    test:
+      command: pytest --tap-stream --nbmake *.ipynb tests
+preview:
+  service: lab
+kendor:
+  category: Project
+  title: Jupyter + DuckDB
+  entryFile: explore.ipynb
+  order: 12
+  readonlyPaths:
+    - tests/
+    - .jupyter/jupyter_server_config.json
+    - .jupyter/labconfig/page_config.json

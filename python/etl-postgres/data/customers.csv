@@ -1,0 +1,6 @@
+id,email,country,signed_up_on
+1,ana@example.com,ES,2026-01-04
+2,BEN@example.com ,de,2026-01-09
+3,chloe@example.com,FR,2026-02-11
+4,ana@example.com,ES,2026-01-04
+5,dmitri@example.com,,2026-03-01

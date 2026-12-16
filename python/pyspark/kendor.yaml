@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# A PySpark batch job in local mode. Java comes from the Java toolchain; pyspark is installed with pip
+# (a large download, about two minutes). jobs/spark.py keeps Spark's temporary and shuffle files on the
+# sandbox's disk, because /tmp can't run the native libraries Parquet needs. The Tests tab runs pytest.
+version: 1
+runtime:
+  type: python
+  version: "3.13"
+toolchains:
+  - type: java
+    version: "21"
+install:
+  commands:
+    - pip install --user -r requirements.txt
+services:
+  job:
+    test:
+      command: pytest --tap-stream
+kendor:
+  category: Project
+  title: PySpark
+  entryFile: jobs/daily_revenue.py
+  order: 13
+  readonlyPaths:
+    - tests/

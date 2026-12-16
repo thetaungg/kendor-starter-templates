@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# A nightly ETL job in Python: pandas reads the CSV exports in data/, cleans them, and loads them into
+# PostgreSQL with SQLAlchemy. PostgreSQL runs inside the sandbox and starts before the install;
+# db/schema.sql creates the tables. The load is broken, and the brief is in README.md. The tests load
+# the same files into a schema of their own, so the candidate's own runs don't change their results.
+version: 1
+runtime:
+  type: python
+  version: "3.13"
+databases:
+  - type: postgres
+    version: "18"
+    init: db/schema.sql
+install:
+  commands:
+    - pip install --user -r requirements.txt
+services:
+  etl:
+    test:
+      command: pytest --tap-stream
+kendor:
+  type: CODING
+  title: "Fix the nightly orders load"
+  difficulty: easy
+  category: Data
+  tags: [python, pandas, sql, postgres, etl, data-engineering]
+  order: 20
+  estimatedMinutes: 45
+  entryFile: README.md
+  gradeService: etl
+  solutionDir: .solution
+  readonlyPaths:
+    - tests/
+    - data/

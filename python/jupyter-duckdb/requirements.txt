@@ -1,0 +1,7 @@
+jupyterlab==4.7.0
+pandas==2.3.3
+duckdb==2.0.1
+matplotlib==3.10.7
+pytest==8.4.2
+pytest-tap==3.5
+nbmake==1.5.5

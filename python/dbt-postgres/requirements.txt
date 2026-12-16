@@ -1,0 +1,4 @@
+dbt-core==1.11.2
+dbt-postgres==1.11.0
+pytest==8.4.2
+pytest-tap==3.5

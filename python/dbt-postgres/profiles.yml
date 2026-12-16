@@ -1,0 +1,13 @@
+# Kendor sets the DB_* variables for the sandbox's PostgreSQL.
+shop:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('DB_PORT', '5432') | int }}"
+      user: "{{ env_var('DB_USERNAME', 'kendor') }}"
+      password: "{{ env_var('DB_PASSWORD', '') }}"
+      dbname: "{{ env_var('DB_DATABASE', 'app') }}"
+      schema: analytics
+      threads: 4
