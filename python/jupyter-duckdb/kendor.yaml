@@ -14,8 +14,9 @@ install:
 services:
   lab:
     dev:
-      # .jupyter/ holds the settings: no login, no Jupyter terminals, one Ctrl-C stops it, autosave every
-      # 15 s, and a kernel hook that logs each cell run to notebook-runs.log.
+      # .jupyter/ holds the settings: no login, no Jupyter terminals, one Ctrl-C stops it, real-time
+      # collaboration (an interviewer and candidate edit one notebook; its state lives on the cache disk),
+      # and a kernel hook that logs each cell run to notebook-runs.log.
       command: JUPYTER_CONFIG_DIR=.jupyter IPYTHONDIR=.jupyter/ipython jupyter lab --ip $HOST --port $PORT
       port: 8888
     test:

@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=https://kendor.dev/config-schema/v1
 # A dbt project on PostgreSQL. PostgreSQL runs inside the sandbox and starts before the install; the
 # install loads the raw CSVs in seeds/ with `dbt seed`. profiles.yml sits in the project folder and
-# reads the DB_* variables Kendor sets. The Tests tab runs `dbt build` (models and their data tests)
-# through pytest, plus a few checks on the marts.
+# reads the DB_* variables Kendor sets. The preview shows dbt's own docs site (models, columns, tests and
+# the lineage graph). The Tests tab runs `dbt build` (models and their data tests) through pytest, plus a
+# few checks on the marts.
 version: 1
 runtime:
   type: python
@@ -15,9 +16,17 @@ install:
     - pip install --user -r requirements.txt
     - dbt seed --quiet
 services:
+  docs:
+    dev:
+      # Builds the models first so the docs list their columns; a failing model still leaves the docs up.
+      # Restart picks up model changes.
+      command: dbt run --quiet; dbt docs generate --quiet && dbt docs serve --host $HOST --port $PORT --no-browser
+      port: 8080
   dbt:
     test:
       command: pytest --tap-stream
+preview:
+  service: docs
 kendor:
   category: Project
   title: dbt + PostgreSQL

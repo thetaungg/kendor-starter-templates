@@ -5,5 +5,10 @@
     "answer_yes": true,
     "terminals_enabled": false,
     "open_browser": false
-  }
+  },
+  "LabApp": { "workspaces_dir": "/opt/kendor/cache/jupyter/workspaces" },
+  "YDocExtension": {
+    "session_store_path": "/opt/kendor/cache/jupyter/collaboration_sessions.json"
+  },
+  "SQLiteYStore": { "db_path": "/opt/kendor/cache/jupyter/ystore.db" }
 }
