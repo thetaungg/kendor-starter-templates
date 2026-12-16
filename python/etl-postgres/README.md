@@ -1,11 +1,13 @@
 # Fix the nightly orders load
 
-Every night, the shop's backend exports two CSV files, `data/customers.csv` and `data/orders.csv`.
-A small Python job, `etl/pipeline.py`, cleans them and loads them into PostgreSQL, where the
-finance team's reports read them.
+A pandas job that loads two messy CSV exports into PostgreSQL failed last night, and nothing was
+loaded. Get it loading again, and loading the right rows.
 
-Last night the job failed, and nothing was loaded. The exports haven't changed format; they have
-always been a bit messy. Get the job loading again, and make sure what it loads is right:
+Every night, the shop's backend exports `data/customers.csv` and `data/orders.csv`. A small Python
+job, `etl/pipeline.py`, cleans them and loads them into PostgreSQL, where the finance team's reports
+read them. The exports haven't changed format; they have always been a bit messy.
+
+What it loads has to be right:
 
 - one customer per email address, whatever the capitalisation or spacing,
 - no orders for customers we don't have,

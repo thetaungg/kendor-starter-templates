@@ -1,0 +1,4 @@
+{
+    // Save notebooks every 15 seconds (JupyterLab's default is 2 minutes), so a submission has the latest cells.
+    "autosaveInterval": 15
+}
