@@ -22,7 +22,7 @@ services:
       # Restart picks up model changes.
       command: dbt run --quiet; dbt docs generate --quiet && dbt docs serve --host $HOST --port $PORT --no-browser
       port: 8080
-  dbt:
+    # On the preview service, because that's the one the Tests tab runs.
     test:
       command: pytest --tap-stream
 preview:
