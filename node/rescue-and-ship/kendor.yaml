@@ -40,6 +40,7 @@ kendor:
   type: CODING
   title: "Rescue and ship: a broken help desk"
   difficulty: medium
+  description: "Work out what's really broken in a help desk from non-technical complaints, fix what matters most and explain the choices."
   category: Full-stack
   tags: [typescript, react, express, postgres, debugging, ai-agents]
   order: 10

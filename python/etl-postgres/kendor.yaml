@@ -22,6 +22,7 @@ kendor:
   type: CODING
   title: "Fix the nightly orders load"
   difficulty: easy
+  description: "A pandas job that loads messy CSVs into PostgreSQL failed overnight: get it loading the right rows again."
   category: Data
   tags: [python, pandas, sql, postgres, etl, data-engineering]
   order: 20

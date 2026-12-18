@@ -21,6 +21,7 @@ kendor:
   type: CODING
   title: "Onboard Acme: a customer integration"
   difficulty: medium
+  description: "A first session with a new customer: turn a vague request into a working view on their API, answering their messages as you go."
   category: Customer engineering
   tags: [typescript, express, integration, api, forward-deployed]
   order: 12

@@ -50,6 +50,7 @@ kendor:
   type: CODING
   title: "Every chat answered: fair chat routing"
   difficulty: hard
+  description: "Turn a client's brief into fair chat routing for a team of six travel consultants."
   category: Backend
   tags: [typescript, system-design, real-time, product-judgement, ai-agents]
   order: 20

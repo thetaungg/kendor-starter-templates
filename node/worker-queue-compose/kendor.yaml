@@ -19,6 +19,7 @@ kendor:
   type: CODING
   title: "Distributed worker queue (Docker Compose)"
   difficulty: hard
+  description: "Scale a Docker Compose job queue to three workers without losing or repeating jobs."
   category: Backend
   tags: [docker, compose, queues, distributed-systems, valkey]
   entryFile: app/worker.js

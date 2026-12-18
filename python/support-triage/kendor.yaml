@@ -30,6 +30,7 @@ kendor:
   type: CODING
   title: "Roll out AI triage for a support team"
   difficulty: medium
+  description: "Show a support lead that a model can sort their real tickets by type, urgency and queue before anything goes live."
   category: Customer engineering
   tags: [python, fastapi, postgres, llm, evals, applied-ai, forward-deployed]
   order: 14

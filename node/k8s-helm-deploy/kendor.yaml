@@ -20,6 +20,7 @@ kendor:
   type: CODING
   title: "Deploy with Kubernetes and Helm (k3s)"
   difficulty: medium
+  description: "Finish a Helm chart and deploy a small service to the sandbox's Kubernetes cluster."
   category: DevOps
   tags: [kubernetes, helm, docker, k3s, devops]
   entryFile: chart/templates/deployment.yaml
