@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Forward-deployed scenario: Paperleaf's support history sits in PostgreSQL (db/, seeded once when the
+# database is created), and the candidate triages tickets with a model through Kendor's gateway on the
+# organisation's keys (`ai.app`). Reviewed by people, not graded: the tests cover the basics with a fake
+# model, so they pass without a key. The scripted messages are in .kendor-script.json.
+version: 1
+runtime:
+  type: python
+  version: "3.12"
+databases:
+  - type: postgres
+    version: "18"
+    init: db
+ai:
+  app: true
+install:
+  commands:
+    - pip install --user -r requirements.txt
+services:
+  app:
+    dev:
+      # --reload (watchfiles, from uvicorn[standard]) so edits are reflected live in the preview.
+      command: uvicorn main:app --host $HOST --port $PORT --reload
+      port: 8000
+    test:
+      command: pytest --tap-stream
+preview:
+  service: app
+kendor:
+  type: CODING
+  title: "Roll out AI triage for a support team"
+  difficulty: medium
+  category: Customer engineering
+  tags: [python, fastapi, postgres, llm, evals, applied-ai, forward-deployed]
+  order: 14
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - test_main.py
+    - conftest.py
+    - db/
+    - data/
+  solutionDir: .solution
+  scriptFile: .kendor-script.json

@@ -1,0 +1,19 @@
+{
+    "name": "acme-onboarding",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "node --env-file=.env --watch-path=src --import tsx src/server.ts",
+        "acme-api": "node --import tsx acme-api/server.ts",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "express": "^5.1.0"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.3",
+        "@types/node": "^22.15.0",
+        "tsx": "^4.20.3",
+        "typescript": "^5.8.3"
+    }
+}

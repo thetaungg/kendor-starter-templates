@@ -1,0 +1,17 @@
+{
+  "name": "playwright-shop",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js",
+    "e2e": "playwright test",
+    "test": "node checks/run.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}

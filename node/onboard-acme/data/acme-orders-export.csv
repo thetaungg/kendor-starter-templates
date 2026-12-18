@@ -1,0 +1,149 @@
+Order No;Customer;Store;Status ;Promised;Shipped;Total
+9861; Oficina Verde ;PORTO;shipped ;2026-10-11;09/10/2026;€52,68
+9862;Kiosk 24;Lisbon;Pending;02/10/2026;;€237,53
+9863;Studio Onze;Lisbon;On hold;18/11/2026;;€304,15
+9864;Marta Ribeiro;lisbon;packed;19/11/2026;;€38,71
+9865;Café Lumen;PORTO;SHIPPED;5.10.26;07/10/2026;€432,87
+9866;Studio Onze;Lisbon;Pending;2026-10-19;;€295,91
+
+9867;Pedro Alves;PORTO;shipped ;2026-10-20;22/10/2026;233.99 EUR
+9868;Kiosk 24;Lisbon;packed;2026-11-15;;"€ 421,23"
+9869;Studio Onze;Lisbon;Delivered;19.11.26;19/11/2026;388.57 EUR
+9870;Padaria Central;Lisbon;On hold;04/11/2026;;190.19 EUR
+9871;Oficina Verde;PORTO;cancelled;22.10.26;;419.40 EUR
+9872;Café Lumen;Lisbon;On hold;16/11/2026;;62.34 EUR
+9873;Padaria Central;Braga;cancelled;24.11.26;;363.57 EUR
+9874;Bakery Nord;Porto;packed;2026-11-01;;327.14 EUR
+9875;Café Lumen;Porto;shipped ;25/11/2026;24/11/2026;218.50 EUR
+9876;Marta Ribeiro;lisbon;SHIPPED;15.11.26;14/11/2026;"€ 434,55"
+9877;Kiosk 24;Porto;packed;12/11/2026;;€57,22
+9878;Hotel Sol;lisbon;packed;1.11.26;;€149,36
+9879;Restaurante Mar;PORTO;cancelled;18.11.26;;"€ 178,16"
+9880;Padaria Central;lisbon;On hold;2026-10-21;;"€ 414,87"
+9881;Café Lumen;Porto;Delivered;13/11/2026;16/11/2026;€220,07
+9882;Studio Onze;Porto;SHIPPED;15/10/2026;17/10/2026;€41,13
+9883;Studio Onze;lisbon;cancelled;2026-10-18;;€28,09
+9884; Café Lumen ;lisbon;cancelled;2026-11-05;;€201,60
+9885;Oficina Verde;Braga;SHIPPED;2026-11-15;13/11/2026;"€ 88,13"
+9886;Hotel Sol;PORTO;Pending;16.10.26;;120.67 EUR
+9887;Restaurante Mar;Braga;On hold;1.11.26;;61.89 EUR
+9888;Oficina Verde;Porto;cancelled;06/11/2026;;"€ 292,99"
+9889;Kiosk 24;PORTO;On hold;20/10/2026;;€220,94
+9890;Marta Ribeiro;Porto;Pending;16.11.26;;29.35 EUR
+9891;Café Lumen;Porto;On hold;2026-11-23;;385.44 EUR
+9892;Studio Onze;PORTO;packed;2026-10-04;;187.26 EUR
+9893;Café Lumen;lisbon;shipped ;2026-10-27;27/10/2026;€424,82
+9894;Café Lumen;lisbon;packed;2026-10-26;;237.81 EUR
+9895;Hotel Sol;Lisbon;Pending;15.11.26;;€386,20
+9896;Oficina Verde;Porto;packed;5.11.26;;328.76 EUR
+9897;Café Lumen;PORTO;Pending;18/10/2026;;"€ 424,92"
+9898;Marta Ribeiro;Porto;On hold;2026-10-24;;€114,27
+9899;Bakery Nord;Braga;SHIPPED;10.10.26;10/10/2026;€293,53
+9900;Restaurante Mar;Lisbon;packed;15.11.26;;"€ 287,19"
+9901;Hotel Sol;Porto;cancelled;28/11/2026;;€17,99
+9901;Hotel Sol;Porto;cancelled;28/11/2026;;€17,99
+9902;Restaurante Mar;PORTO;Pending;16.10.26;;"€ 181,87"
+9902;Restaurante Mar;PORTO;Pending;16.10.26;;"€ 181,87"
+9903;Bakery Nord;Lisbon;Pending;16.10.26;;142.24 EUR
+
+9904;Oficina Verde;PORTO;Pending;17.11.26;;404.08 EUR
+9905;Restaurante Mar;Porto;SHIPPED;17.10.26;18/10/2026;275.68 EUR
+9906;Padaria Central;Lisbon;packed;23.11.26;;€445,57
+9907; Café Lumen ;Porto;Pending;2026-11-13;;358.30 EUR
+9908;Oficina Verde;Porto;On hold;22/11/2026;;"€ 94,91"
+9909;Pedro Alves;Porto;packed;2026-10-09;;397.12 EUR
+9910;Padaria Central;Porto;shipped ;22/10/2026;23/10/2026;278.51 EUR
+9911;Pedro Alves;lisbon;shipped ;12/11/2026;12/11/2026;"€ 24,43"
+9912;Café Lumen;Lisbon;SHIPPED;2026-10-23;25/10/2026;"€ 334,37"
+9913;Hotel Sol;Braga;Pending;26/10/2026;;€150,34
+9914;Hotel Sol;PORTO;On hold;2026-10-25;;361.33 EUR
+9915;Hotel Sol;lisbon;SHIPPED;17.11.26;15/11/2026;"€ 157,07"
+9916;Studio Onze;Porto;shipped ;03/11/2026;01/11/2026;€425,33
+9917;Marta Ribeiro;PORTO;Delivered;03/11/2026;01/11/2026;188.70 EUR
+9918;Bakery Nord;Porto;shipped ;5.10.26;04/10/2026;71.20 EUR
+9919;Pedro Alves;PORTO;SHIPPED;7.11.26;09/11/2026;403.26 EUR
+9920;Bakery Nord;PORTO;SHIPPED;2026-10-22;20/10/2026;€143,04
+9921;Padaria Central;lisbon;Delivered;18.10.26;17/10/2026;"€ 243,13"
+9922;Kiosk 24;Porto;SHIPPED;18.11.26;21/11/2026;125.29 EUR
+9923;Marta Ribeiro;lisbon;On hold;13/11/2026;;€81,01
+9924;Marta Ribeiro;PORTO;shipped ;06/10/2026;07/10/2026;"€ 460,64"
+9925;Bakery Nord;Braga;Delivered;08/11/2026;07/11/2026;95.34 EUR
+9926;Oficina Verde;Porto;SHIPPED;12.11.26;11/11/2026;€32,39
+9927;Kiosk 24;Porto;Pending;2026-11-01;;"€ 258,35"
+9928;Bakery Nord;lisbon;SHIPPED;17/10/2026;15/10/2026;"€ 88,51"
+9929;Hotel Sol;PORTO;shipped ;2026-11-01;00/11/2026;"€ 58,74"
+9930; Hotel Sol ;Lisbon;Delivered;13.11.26;12/11/2026;"€ 160,92"
+9931;Studio Onze;Lisbon;shipped ;27.11.26;28/11/2026;"€ 86,67"
+9932;Oficina Verde;Lisbon;Pending;27/10/2026;;"€ 36,17"
+9933;Restaurante Mar;Porto;Pending;13.11.26;;"€ 336,02"
+9934;Café Lumen;PORTO;Delivered;16/11/2026;14/11/2026;"€ 398,64"
+9935;Kiosk 24;Porto;On hold;2026-11-03;;€53,33
+9936;Marta Ribeiro;Lisbon;On hold;2026-11-24;;210.09 EUR
+9937;Marta Ribeiro;PORTO;cancelled;20/10/2026;;90.42 EUR
+9938;Café Lumen;Porto;Delivered;19/10/2026;17/10/2026;"€ 263,34"
+9939;Pedro Alves;Lisbon;shipped ;2026-11-22;24/11/2026;161.59 EUR
+9940;Pedro Alves;Lisbon;Pending;2026-10-18;;257.02 EUR
+
+9941;Café Lumen;Porto;Delivered;2026-11-27;26/11/2026;"€ 122,09"
+9942;Marta Ribeiro;Lisbon;packed;2026-11-24;;"€ 323,80"
+9943;Bakery Nord;lisbon;Delivered;23/11/2026;24/11/2026;€216,03
+9944;Padaria Central;Braga;SHIPPED;2026-11-22;25/11/2026;87.53 EUR
+9945;Kiosk 24;Lisbon;SHIPPED;04/11/2026;04/11/2026;€444,50
+9946;Café Lumen;Braga;SHIPPED;2026-11-24;22/11/2026;"€ 216,49"
+9947;Hotel Sol;Porto;SHIPPED;14/11/2026;12/11/2026;41.84 EUR
+9948;Bakery Nord;lisbon;SHIPPED;9.11.26;08/11/2026;410.47 EUR
+9949;Pedro Alves;PORTO;Pending;18.10.26;;40.93 EUR
+9950;Restaurante Mar;Porto;On hold;25.10.26;;€161,62
+9951;Marta Ribeiro;lisbon;SHIPPED;2026-11-06;06/11/2026;"€ 167,32"
+9952;Hotel Sol;Porto;Delivered;2026-10-21;23/10/2026;€357,50
+9953; Pedro Alves ;Braga;On hold;3.10.26;;€269,70
+9954;Café Lumen;Porto;packed;2026-11-25;;€295,24
+9955;Kiosk 24;Lisbon;packed;2026-10-11;;"€ 203,33"
+9956;Marta Ribeiro;Braga;Delivered;2026-11-24;27/11/2026;283.26 EUR
+9957;Restaurante Mar;PORTO;SHIPPED;2026-10-25;27/10/2026;"€ 199,16"
+9958;Pedro Alves;lisbon;SHIPPED;21/10/2026;20/10/2026;"€ 211,51"
+9959;Studio Onze;lisbon;Pending;10/10/2026;;232.90 EUR
+9960;Kiosk 24;Lisbon;On hold;2026-10-01;;285.59 EUR
+9961;Pedro Alves;Lisbon;cancelled;08/10/2026;;"€ 364,13"
+9962;Bakery Nord;Braga;On hold;18/10/2026;;"€ 79,29"
+9963;Café Lumen;Lisbon;shipped ;5.11.26;06/11/2026;€372,97
+9964;Bakery Nord;PORTO;SHIPPED;2026-10-10;09/10/2026;€419,76
+9965;Restaurante Mar;Porto;SHIPPED;2026-11-10;13/11/2026;444.31 EUR
+9966;Bakery Nord;Porto;Delivered;18/10/2026;21/10/2026;€347,39
+9967;Kiosk 24;lisbon;SHIPPED;16/11/2026;15/11/2026;356.54 EUR
+9968;Bakery Nord;Braga;Delivered;2.11.26;02/11/2026;€364,50
+9969;Kiosk 24;lisbon;Delivered;24/10/2026;23/10/2026;€174,98
+9970;Hotel Sol;Porto;Pending;2026-11-08;;"€ 334,63"
+ACM-10001;Bakery Nord;Porto;Pending;16.11.26;;319.18 EUR
+ACM-10002;Padaria Central;lisbon;Pending;2026-10-01;;€378,07
+ACM-10003;Kiosk 24;Porto;Pending;23.11.26;;55.21 EUR
+ACM-10004;Oficina Verde;lisbon;SHIPPED;21/11/2026;24/11/2026;386.48 EUR
+ACM-10005;Padaria Central;Lisbon;Pending;06/10/2026;;158.10 EUR
+ACM-10006; Bakery Nord ;lisbon;SHIPPED;2026-10-18;18/10/2026;€435,55
+ACM-10007;Pedro Alves;Lisbon;Delivered;7.11.26;06/11/2026;"€ 180,46"
+
+ACM-10008;Bakery Nord;lisbon;On hold;21/11/2026;;335.98 EUR
+ACM-10009;Café Lumen;PORTO;On hold;02/11/2026;;€46,32
+ACM-10010;Oficina Verde;Braga;SHIPPED;2026-11-11;13/11/2026;"€ 37,33"
+ACM-10011;Bakery Nord;Porto;On hold;10.10.26;;€319,81
+ACM-10012;Pedro Alves;Porto;Delivered;4.11.26;05/11/2026;419.32 EUR
+ACM-10013;Hotel Sol;PORTO;On hold;16/10/2026;;"€ 393,38"
+ACM-10014;Restaurante Mar;Porto;Delivered;2026-11-08;08/11/2026;€416,76
+ACM-10015;Restaurante Mar;PORTO;Delivered;13/10/2026;11/10/2026;347.04 EUR
+ACM-10016;Café Lumen;Porto;Pending;2026-10-11;;"€ 51,33"
+ACM-10017;Padaria Central;lisbon;shipped ;2026-11-04;05/11/2026;€103,29
+ACM-10018;Café Lumen;Braga;cancelled;20.10.26;;"€ 448,99"
+ACM-10019;Kiosk 24;lisbon;SHIPPED;10.11.26;10/11/2026;145.94 EUR
+ACM-10020;Kiosk 24;Braga;packed;08/10/2026;;"€ 93,36"
+ACM-10021;Café Lumen;lisbon;packed;2026-11-03;;€274,67
+ACM-10022;Bakery Nord;Braga;Delivered;02/10/2026;01/10/2026;445.57 EUR
+ACM-10023;Café Lumen;Braga;packed;08/10/2026;;€322,74
+ACM-10024;Bakery Nord;Lisbon;cancelled;2026-10-17;;"€ 148,99"
+ACM-10025;Bakery Nord;Porto;Pending;21/11/2026;;€203,43
+ACM-10026;Padaria Central;Braga;shipped ;9.10.26;12/10/2026;119.01 EUR
+ACM-10027;Pedro Alves;Lisbon;packed;06/11/2026;;"€ 31,63"
+ACM-10028;Café Lumen;Porto;shipped ;2026-10-14;16/10/2026;"€ 94,81"
+ACM-10029; Marta Ribeiro ;PORTO;SHIPPED;2026-11-13;16/11/2026;€172,53
+ACM-10030;Kiosk 24;lisbon;Pending;2026-11-12;;457.98 EUR
+
+;;;;;;Exported by J. Costa

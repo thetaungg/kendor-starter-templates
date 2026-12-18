@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+version: 1
+runtime:
+  type: node
+  version: "22"
+install:
+  commands:
+    - npm ci
+services:
+  app:
+    dev:
+      command: npm run dev
+      port: 3000
+  acme-api:
+    dev:
+      command: npm run acme-api
+      port: 4000
+preview:
+  service: app
+kendor:
+  type: CODING
+  title: "Onboard Acme: a customer integration"
+  difficulty: medium
+  category: Customer engineering
+  tags: [typescript, express, integration, api, forward-deployed]
+  order: 12
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - acme-api/
+    - data/acme-orders-export.csv
+  solutionDir: .solution
+  scriptFile: .kendor-script.json

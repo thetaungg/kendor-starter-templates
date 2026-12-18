@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+version: 1
+runtime:
+  type: node
+  version: "22"
+install:
+  commands:
+    - npm ci
+services:
+  shop:
+    dev:
+      command: npm run dev
+      port: 3000
+    test:
+      command: npm test
+preview:
+  service: shop
+requests:
+  - name: Products
+    method: GET
+    url: /api/products
+  - name: Cart
+    method: GET
+    url: /api/cart
+kendor:
+  type: CODING
+  title: "QA: the checkout tests are flaky"
+  difficulty: medium
+  category: QA and test automation
+  tags: [playwright, testing, javascript, qa, e2e]
+  order: 13
+  estimatedMinutes: 45
+  entryFile: README.md
+  gradeService: shop
+  readonlyPaths:
+    - server/
+    - public/
+    - checks/
+  solutionDir: .solution
