@@ -15,7 +15,7 @@ people:
     name: Rui Matos
     role: Warehouse lead, Acme Porto
     kind: user
-onlyYouKnow: |-
+interviewerNotes: |-
   ## What Dana won't say unless asked
 
   - **At risk** means: not shipped (pending, packed or on hold) and the promised date is more than 2 days ago. Cancelled orders never count.

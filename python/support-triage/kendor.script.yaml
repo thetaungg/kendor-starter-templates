@@ -19,7 +19,7 @@ people:
     name: Priya Nair
     role: Your teammate, applied AI
     kind: teammate
-onlyYouKnow: |-
+interviewerNotes: |-
   ## What Ines won't say unless asked
 
   - **Enterprise accounts are always at least `high`.** Her agents bump them by hand; it isn't in the triage guide. The six enterprise customers are in `customers.plan`. The model can't know this from the ticket text: the customer has to be looked up, and the rule is best applied in code, not hoped for in the prompt.
