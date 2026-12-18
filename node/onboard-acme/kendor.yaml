@@ -30,4 +30,3 @@ kendor:
     - acme-api/
     - data/acme-orders-export.csv
   solutionDir: .solution
-  scriptFile: .kendor-script.json

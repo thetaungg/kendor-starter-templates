@@ -41,4 +41,3 @@ kendor:
     - db/
     - data/
   solutionDir: .solution
-  scriptFile: .kendor-script.json

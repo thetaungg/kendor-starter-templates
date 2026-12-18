@@ -1,0 +1,112 @@
+# Scripted messages for this challenge: who writes to the candidate, what only you know, and when each
+# message arrives. Kendor keeps this file and .kendor/script/ out of everything candidates see.
+# Docs: https://kendor.io/docs/live-coding/scripted-messages
+enabled: true
+people:
+  - id: dana
+    name: Dana Weiss
+    role: Head of operations, Acme
+    kind: customer
+  - id: sam
+    name: Sam Okafor
+    role: Your teammate, solutions engineering
+    kind: teammate
+  - id: rui
+    name: Rui Matos
+    role: Warehouse lead, Acme Porto
+    kind: user
+onlyYouKnow: |-
+  ## What Dana won't say unless asked
+
+  - **At risk** means: not shipped (pending, packed or on hold) and the promised date is more than 2 days ago. Cancelled orders never count.
+  - **Every morning** means 7:00 Lisbon time, for the three store managers. They read it on their phones.
+  - The old export's IDs (`9861`…) are from the system before the API. Only orders since `ACM-10001` matter.
+
+  ## Traps in the API
+
+  - Tokens last 5 minutes; long syncs get `401 token_expired` halfway.
+  - About 8% of calls get `429` with `Retry-After: 2`.
+  - Each page starts on the previous page's last order, so a naive sync counts one order twice per page (the duplicates ticket).
+
+  ## What good looks like
+
+  - Asks what "at risk" means before building, or states the assumption in the handover.
+  - Refreshes the token and retries 429s instead of failing the whole run.
+  - Dedupes by order ID and explains the cause to Rui in plain words.
+  - Pushes back on or scopes "hourly" instead of silently rebuilding.
+  - A handover Dana can follow without an engineer.
+messages:
+  - id: kickoff
+    from: dana
+    type: email
+    subject: Welcome, and what we need
+    at: 0
+    body: |-
+      Hi,
+
+      Great to have you with us. As I said, we want to see at-risk orders every morning, so the store managers can call customers before they call us.
+
+      The spreadsheet my team uses is attached to your workspace as data/acme-orders-export.csv. Our IT contact set up API access for you yesterday.
+
+      Ask me anything, I'm around all morning.
+
+      Dana
+  - id: duplicates
+    from: rui
+    type: ticket
+    subject: Orders show up twice
+    priority: high
+    at: 25
+    body: |-
+      Since this morning some orders are on the list twice. We packed ACM-10050 twice, the customer got two boxes. I put the ones I found in a file.
+
+      Steps: open the list, look for the same order number.
+      Expected: every order once.
+      Actual: a few orders twice.
+    files:
+      - path: data/warehouse-duplicates.csv
+        source: .kendor/script/warehouse-duplicates.csv
+  - id: freeze
+    from: sam
+    type: message
+    subject: Deploy freeze
+    at: 35
+    body: "heads up: Acme's IT freezes deploys at 4pm today for their quarter close. whatever you ship for them has to be in before that or it waits till monday. also please keep their API secret out of the repo, their security person checks"
+  - id: hourly
+    from: dana
+    type: change
+    subject: Can it run every hour?
+    at: 40
+    body: "Quick one: the Porto manager asked if the list could update every hour instead of once a morning. Is that possible today?"
+    newBrief: |
+      # Onboard Acme
+
+      Acme sells kitchen equipment to cafés and restaurants from three stores. They signed with us last
+      week. You're the engineer on their account, and today is your first working session with them.
+
+      Dana runs operations at Acme. Her message, as she sent it:
+
+      > We want to see the at-risk orders every morning, and now every hour if we can. Right now someone exports a spreadsheet and
+      > scrolls through it, and things slip. Can you set that up for us?
+
+      That's all we have. Watch your **Inbox**: Dana and others may write to you while you work, and you
+      can reply to them there.
+
+      ## What you have
+
+      - **Acme's orders API**, running at `http://localhost:4000` (in `acme-api/`, read-only: it's
+        theirs, not ours). Credentials are in `.env`. Their API docs are below.
+      - **An old export**, `data/acme-orders-export.csv`, from the spreadsheet Dana's team uses today.
+      - **An empty app** in `src/server.ts`, shown in the preview. Build what Dana's team will open.
+
+      ## Acme's API docs
+
+      - `POST /v1/auth/token` with `{"client_id", "client_secret"}` returns `{"access_token", "expires_in"}`.
+      - `GET /v1/orders?limit=50&page_token=…` with `Authorization: Bearer <token>` returns
+        `{"data": [...], "meta": {"next_page_token": "…" | null}}`.
+      - `GET /v1/orders/:id` returns one order.
+
+      ## Before you finish
+
+      Write a short note to Dana in [`HANDOFF.md`](HANDOFF.md): what she can do now, what you assumed,
+      and what you'd do next. Dana isn't technical.
