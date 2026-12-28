@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# An Android app in Kotlin with Jetpack Compose. `sandbox.android` puts a phone beside the sandbox, and
+# the `app` service builds the app and installs it there. Press Run app to see an edit.
+version: 1
+runtime:
+  type: java
+  version: "21"
+sandbox:
+  android: true
+services:
+  app:
+    dev:
+      command: ./gradlew installDebug
+    test:
+      # Old reports go first so a failed build can't show the last run's results. Gradle's output goes to
+      # stderr; only the TAP is read.
+      command: rm -rf app/build/test-results; sh ./gradlew -q :app:testDebugUnitTest --continue 1>&2; kendor-junit-tap 'app/build/test-results/testDebugUnitTest/*.xml'
+kendor:
+  category: Project
+  title: Android (Kotlin, Compose)
+  entryFile: app/src/main/java/com/example/orders/OrdersScreen.kt
+  order: 2
+  readonlyPaths:
+    - app/src/test/

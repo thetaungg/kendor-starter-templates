@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Orders",
+    "slug": "orders",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "web"
+    ]
+  }
+}

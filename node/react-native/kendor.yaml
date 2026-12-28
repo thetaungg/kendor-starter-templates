@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# A React Native app (TypeScript, no Expo), Android only. `sandbox.android` puts a phone beside the sandbox
+# and the `android` service builds the app and opens it there. `app` runs Metro, so an edit shows right away.
+version: 1
+runtime:
+  type: node
+  version: "24"
+toolchains:
+  - type: java
+    version: "21"
+sandbox:
+  android: true
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      command: npm start
+    test:
+      # Jest's own output goes to stderr; only the TAP is read.
+      command: rm -f /tmp/jest.xml; JEST_JUNIT_OUTPUT_FILE=/tmp/jest.xml npx jest --reporters=default --reporters=jest-junit 1>&2; kendor-junit-tap /tmp/jest.xml
+  android:
+    dev:
+      command: npx react-native run-android
+kendor:
+  category: Project
+  title: React Native (TypeScript)
+  entryFile: src/OrdersScreen.tsx
+  order: 8
+  readonlyPaths:
+    - __tests__/
