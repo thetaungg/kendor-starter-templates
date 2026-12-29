@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# ML engineering challenge on the sandbox's GPU: an embeddings API that runs its model one text at a time.
+# The CUDA build of PyTorch is added where the sandbox has a GPU; the tests run on the CPU.
+version: 1
+runtime:
+  type: python
+  version: "3.12"
+sandbox:
+  gpu: true
+install:
+  commands:
+    - pip install --user -r requirements.txt
+    - if nvidia-smi -L >/dev/null 2>&1; then pip install --user -r requirements-gpu.txt; fi
+services:
+  app:
+    dev:
+      command: uvicorn main:app --host $HOST --port $PORT
+      port: 8000
+    test:
+      command: pytest --tap-stream
+preview:
+  service: app
+kendor:
+  type: CODING
+  title: "The embeddings API can't keep up"
+  difficulty: hard
+  description: "Search indexes a million support articles through a small embeddings API on a GPU, and the GPU sits nearly idle. Make it fast without changing a single vector it returns."
+  category: Machine learning
+  logos: [pytorch, fastapi, python]
+  tags: [python, pytorch, cuda, gpu, fastapi, embeddings, batching, performance]
+  order: 24
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - test_embedder.py
+    - tokenizer.py
+    - model.py
+    - load_test.py
+  solutionDir: .solution

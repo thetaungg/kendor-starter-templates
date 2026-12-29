@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# PyTorch on the sandbox's own NVIDIA GPU. Python comes with the CPU build of PyTorch; where the sandbox has
+# a GPU, the install adds the CUDA build of the same version, so the code and tests run on either.
+version: 1
+runtime:
+  type: python
+  version: "3.12"
+sandbox:
+  gpu: true
+install:
+  commands:
+    - if nvidia-smi -L >/dev/null 2>&1; then pip install --user -r requirements-gpu.txt; fi
+services:
+  app:
+    test:
+      command: pytest --tap-stream
+kendor:
+  category: Project
+  logos: [pytorch, python]
+  title: PyTorch on a GPU
+  entryFile: train.py
+  order: 14
+  readonlyPaths:
+    - test_model.py

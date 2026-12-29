@@ -1,0 +1,5 @@
+# PyTorch built for CUDA, installed only where the sandbox has a GPU. Same version as the CPU build that
+# Kendor's Python comes with, so nothing else changes.
+--index-url https://download.pytorch.org/whl/cu132
+--extra-index-url https://pypi.org/simple
+torch==2.15.0+cu132

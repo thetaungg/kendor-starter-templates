@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# ML engineering challenge on the sandbox's GPU: a training loop that barely got faster when it moved from the
+# CPU to the GPU. The CUDA build of PyTorch is added where the sandbox has a GPU; the tests run on the CPU.
+version: 1
+runtime:
+  type: python
+  version: "3.12"
+sandbox:
+  gpu: true
+install:
+  commands:
+    - if nvidia-smi -L >/dev/null 2>&1; then pip install --user -r requirements-gpu.txt; fi
+services:
+  app:
+    test:
+      command: pytest --tap-stream
+kendor:
+  type: CODING
+  title: "Training barely got faster on the GPU"
+  difficulty: medium
+  description: "A churn model moved from the CPU to a GPU and an epoch barely got faster. Find what holds the GPU back and make training and evaluation fast, with a model just as good at the end."
+  category: Machine learning
+  logos: [pytorch, python]
+  tags: [python, pytorch, cuda, gpu, performance, machine-learning]
+  order: 23
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - test_training.py
+    - data.py
+    - bench.py
+  solutionDir: .solution
