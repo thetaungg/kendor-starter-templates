@@ -39,6 +39,7 @@ preview:
 # Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
 kendor:
   category: Project
+  logos: [laravel]
   title: Laravel 11
   entryFile: routes/web.php
   order: 0

@@ -21,6 +21,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [rust]
   title: axum
   entryFile: src/main.rs
   order: 0

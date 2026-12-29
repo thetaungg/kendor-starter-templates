@@ -23,6 +23,7 @@ preview:
 # Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
 kendor:
   category: Project
+  logos: [fastapi, python]
   title: FastAPI
   entryFile: main.py
   order: 1

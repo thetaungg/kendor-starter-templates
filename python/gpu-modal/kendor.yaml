@@ -15,6 +15,7 @@ services:
       command: pytest --tap-stream
 kendor:
   category: Project
+  logos: [pytorch, python]
   title: PyTorch + Modal GPU
   entryFile: similarity.py
   order: 15

@@ -30,6 +30,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [fastapi, postgres]
   title: FastAPI + pgvector RAG
   entryFile: main.py
   order: 3

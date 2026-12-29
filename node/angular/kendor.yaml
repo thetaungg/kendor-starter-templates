@@ -20,6 +20,7 @@ preview:
 # Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
 kendor:
   category: Project
+  logos: [angular, typescript]
   title: Angular
   entryFile: src/app/todo-list.ts
   order: 8

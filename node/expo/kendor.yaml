@@ -22,6 +22,7 @@ services:
       command: rm -f /tmp/jest.xml; JEST_JUNIT_OUTPUT_FILE=/tmp/jest.xml npx jest --reporters=default --reporters=jest-junit 1>&2; kendor-junit-tap /tmp/jest.xml
 kendor:
   category: Project
+  logos: [expo, react]
   title: Expo (TypeScript)
   entryFile: src/OrdersScreen.tsx
   order: 9

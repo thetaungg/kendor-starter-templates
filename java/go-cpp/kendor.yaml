@@ -43,6 +43,7 @@ preview:
   service: api
 kendor:
   category: Project
+  logos: [java, go, cpp]
   title: Java + Go + C++ services
   entryFile: api/src/main/java/com/example/demo/GreetingController.java
   order: 1

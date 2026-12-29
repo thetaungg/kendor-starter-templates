@@ -21,6 +21,7 @@ services:
         kendor-junit-tap /opt/kendor/scratch/report.xml
 kendor:
   category: Project
+  logos: [cpp, cmake]
   title: Command-line app (CMake)
   entryFile: src/wordcount.cpp
   order: 0

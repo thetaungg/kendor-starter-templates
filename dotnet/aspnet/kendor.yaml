@@ -24,6 +24,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [dotnet]
   title: ASP.NET Core
   entryFile: src/Api/Program.cs
   order: 0

@@ -25,6 +25,7 @@ services:
       command: npx react-native run-android
 kendor:
   category: Project
+  logos: [react, android]
   title: React Native (TypeScript)
   entryFile: src/OrdersScreen.tsx
   order: 8

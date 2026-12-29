@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Support engineer challenge: a customer's webhooks stopped arriving. The delivery log is in PostgreSQL
+# (db/, run once when the database is created) and the customer's receiver runs beside our app. The tests
+# use a schema of their own, so the running app never picks up their deliveries.
+version: 1
+runtime:
+  type: node
+  version: "22"
+databases:
+  - type: postgres
+    version: "18"
+    init: db
+install:
+  commands:
+    - npm ci
+services:
+  app:
+    dev:
+      # The folder, not the file: editors like Claude Code save by swapping the file, which a file watch loses.
+      command: node --watch-path=src src/server.js
+      port: 3000
+    test:
+      command: node --test
+  halden:
+    dev:
+      command: node customer/receiver.js
+      port: 4000
+preview:
+  service: app
+requests:
+  - name: Halden's deliveries
+    method: GET
+    url: /api/deliveries?customer=halden
+  - name: Send a test event
+    method: POST
+    url: /api/events
+    body: '{"customer": "halden", "type": "shipment.updated", "data": {"tracking_number": "PX-1", "status": "in_transit"}}'
+kendor:
+  type: CODING
+  title: "A customer's webhooks stopped arriving"
+  difficulty: medium
+  description: "Our log says delivered, the customer says nothing came. Reproduce it, fix it, get the missed events to them and write the reply."
+  category: Support engineering
+  logos: [node, express, postgres]
+  tags: [javascript, node, express, postgres, webhooks, api, support-engineer, solutions-engineer]
+  order: 17
+  estimatedMinutes: 45
+  entryFile: README.md
+  readonlyPaths:
+    - test/
+    - testing/
+    - customer/
+    - docs/
+  solutionDir: .solution

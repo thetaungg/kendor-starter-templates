@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Frontend challenge: a React search page with the bugs that only show on a slow network. The API is a
+# small Vite plugin (server/api.ts), slower for short searches, so the bugs show in the preview.
+version: 1
+runtime:
+  type: node
+  version: "24"
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      command: npx vite --port $PORT
+      port: 5173
+    test:
+      command: npx vitest run --reporter=tap-flat
+preview:
+  service: app
+kendor:
+  type: CODING
+  title: "The search shows the wrong orders"
+  difficulty: medium
+  description: "A React page that support uses all day shows results for something they didn't type. Fix it, and make it work on a bad connection and with a keyboard."
+  category: Frontend
+  logos: [react, typescript]
+  tags: [react, typescript, frontend, accessibility, async, testing]
+  order: 18
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - server/
+    - test/
+  solutionDir: .solution

@@ -16,6 +16,7 @@ preview:
 # Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
 kendor:
   category: Project
+  logos: [php]
   title: Simple PHP
   entryFile: index.php
   order: 1

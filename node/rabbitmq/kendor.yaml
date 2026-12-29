@@ -24,6 +24,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [express, rabbitmq]
   title: Express + RabbitMQ
   entryFile: src/worker.js
   order: 5

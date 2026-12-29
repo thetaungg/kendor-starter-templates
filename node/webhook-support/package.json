@@ -1,0 +1,14 @@
+{
+    "name": "webhook-support",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch-path=src src/server.js",
+        "halden": "node customer/receiver.js",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "express": "^5.1.0",
+        "pg": "^8.23.1"
+    }
+}

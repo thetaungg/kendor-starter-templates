@@ -28,6 +28,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [spring, kafka]
   title: Spring Boot + Kafka
   entryFile: src/main/java/com/example/demo/OrderController.java
   order: 2

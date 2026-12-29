@@ -25,6 +25,7 @@ services:
       command: npx expo run:android
 kendor:
   category: Project
+  logos: [expo, android]
   title: Expo prebuild (TypeScript)
   entryFile: src/OrdersScreen.tsx
   order: 10

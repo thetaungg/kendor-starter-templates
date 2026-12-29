@@ -25,6 +25,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [express, mongodb]
   title: Express + MongoDB
   entryFile: src/app.js
   order: 3

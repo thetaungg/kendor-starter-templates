@@ -1,0 +1,19 @@
+{
+    "name": "refund-agent",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch-path=src src/server.ts",
+        "test": "node --test",
+        "typecheck": "tsc"
+    },
+    "dependencies": {
+        "@anthropic-ai/sdk": "^1.14.0",
+        "@hono/node-server": "^2.1.11",
+        "hono": "^4.13.23"
+    },
+    "devDependencies": {
+        "@types/node": "^22.20.7",
+        "typescript": "^5.9.3"
+    }
+}

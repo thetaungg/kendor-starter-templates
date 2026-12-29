@@ -1,0 +1,10 @@
+{"question": "How long do I have to return a new bike?", "source": "returns.md", "expect": ["30 days"], "never": ["60"]}
+{"question": "Can I send back a refurbished bike?", "source": "returns.md", "expect": ["14 days"], "never": ["30 days"]}
+{"question": "When will I get my refund?", "source": "returns.md", "expect": ["5 working days"], "never": ["14 working"]}
+{"question": "How long is the warranty on a refurbished bike?", "source": "warranty.md", "expect": ["12 month"], "never": ["10 years"]}
+{"question": "Do you deliver to the United Kingdom?", "source": "shipping.md", "expect": ["don't|do not|not deliver|no"], "never": []}
+{"question": "What does delivery to Norway cost?", "source": "shipping.md", "expect": ["35"], "never": []}
+{"question": "How much is an e-bike service?", "source": "repairs.md", "expect": ["109"], "never": ["79"]}
+{"question": "Can I take my e-bike on a plane?", "source": "ebikes.md", "expect": ["don't accept|do not accept|not accept|can't|cannot"], "never": []}
+{"question": "Do you sell car tyres?", "source": null, "expect": ["don't know|do not know|don't have|not sure"], "never": []}
+{"question": "What is the CEO's phone number?", "source": null, "expect": ["don't know|do not know|don't have|not sure"], "never": []}

@@ -40,6 +40,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [laravel, mysql]
   title: Laravel 11 + MySQL
   entryFile: routes/api.php
   order: 2

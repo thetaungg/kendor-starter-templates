@@ -20,6 +20,7 @@ preview:
 # Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
 kendor:
   category: Project
+  logos: [vue, typescript]
   title: Vue (TypeScript)
   entryFile: src/components/TodoList.vue
   order: 7

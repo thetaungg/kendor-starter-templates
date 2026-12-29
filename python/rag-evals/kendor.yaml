@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# AI engineer challenge: a help-centre bot whose retrieval is wrong and whose eval can't tell. Search is
+# plain Python over docs/, so the tests need no key; only the answer calls Claude, through Kendor's
+# gateway on the organisation's keys (`ai.app`).
+version: 1
+runtime:
+  type: python
+  version: "3.12"
+ai:
+  app: true
+install:
+  commands:
+    - pip install --user -r requirements.txt
+services:
+  app:
+    dev:
+      # --reload (watchfiles, from uvicorn[standard]) so edits are reflected live in the preview.
+      command: uvicorn main:app --host $HOST --port $PORT --reload
+      port: 8000
+    test:
+      command: pytest --tap-stream
+preview:
+  service: app
+kendor:
+  type: CODING
+  title: "The help bot gives wrong answers"
+  difficulty: medium
+  description: "A help-centre bot answers confidently and gets it wrong. Find out why, fix the retrieval and build an eval that would have caught it."
+  category: AI engineering
+  logos: [python, fastapi]
+  tags: [python, fastapi, llm, rag, retrieval, evals, ai-engineer]
+  order: 15
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - test_help_bot.py
+    - docs/
+  solutionDir: .solution

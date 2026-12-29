@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Data analyst challenge: a churn number that jumped, with CSV exports in data/ and a notebook to answer in.
+# Same setup as python/jupyter-duckdb: JupyterLab in the preview, and every notebook runs top to bottom in
+# the Tests tab.
+version: 1
+runtime:
+  type: python
+  version: "3.13"
+install:
+  commands:
+    - pip install --user -r requirements.txt
+services:
+  lab:
+    dev:
+      # .jupyter/ holds the settings: no login, no Jupyter terminals, one Ctrl-C stops it, real-time
+      # collaboration (an interviewer and candidate edit one notebook; its state lives on the cache disk),
+      # and a kernel hook that logs each cell run to notebook-runs.log.
+      command: JUPYTER_CONFIG_DIR=.jupyter IPYTHONDIR=.jupyter/ipython jupyter lab --ip $HOST --port $PORT
+      port: 8888
+    test:
+      command: pytest --tap-stream --nbmake *.ipynb tests
+preview:
+  service: lab
+kendor:
+  type: CODING
+  title: "Why did churn go up in March?"
+  difficulty: medium
+  description: "The dashboard says churn went from 3% to 15%. Find out how much of it is real, what's behind it and what to do first, in a notebook."
+  category: Data analysis
+  logos: [jupyter, duckdb, pandas]
+  tags: [python, jupyter, duckdb, sql, pandas, analytics, data-analyst]
+  order: 21
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - data/
+    - tests/
+    - .jupyter/jupyter_server_config.json
+    - .jupyter/labconfig/page_config.json
+    - .jupyter/ipython/profile_default/ipython_kernel_config.py
+    - .jupyter/ipython/profile_default/startup/kendor_cell_log.py
+  solutionDir: .solution

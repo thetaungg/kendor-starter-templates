@@ -20,6 +20,7 @@ preview:
 # Starter-catalog metadata — read by the registry seed (title/order drive the builder dropdown).
 kendor:
   category: Project
+  logos: [nextjs, typescript]
   title: Next.js (TypeScript)
   entryFile: src/app/page.tsx
   order: 6

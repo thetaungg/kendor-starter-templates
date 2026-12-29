@@ -18,6 +18,7 @@ services:
       command: pytest --tap-stream
 kendor:
   category: Project
+  logos: [spark, python]
   title: PySpark
   entryFile: jobs/daily_revenue.py
   order: 13

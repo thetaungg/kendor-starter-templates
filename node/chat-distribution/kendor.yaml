@@ -52,6 +52,7 @@ kendor:
   difficulty: hard
   description: "Turn a client's brief into fair chat routing for a team of six travel consultants."
   category: Backend
+  logos: [node, typescript]
   tags: [typescript, system-design, real-time, product-judgement, ai-agents]
   order: 20
   estimatedMinutes: 480

@@ -32,6 +32,7 @@ kendor:
   difficulty: medium
   description: "Show a support lead that a model can sort their real tickets by type, urgency and queue before anything goes live."
   category: Customer engineering
+  logos: [python, fastapi, postgres]
   tags: [python, fastapi, postgres, llm, evals, applied-ai, forward-deployed]
   order: 14
   estimatedMinutes: 60

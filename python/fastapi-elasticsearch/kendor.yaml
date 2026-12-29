@@ -26,6 +26,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [fastapi, elasticsearch]
   title: FastAPI + Elasticsearch
   entryFile: main.py
   order: 2

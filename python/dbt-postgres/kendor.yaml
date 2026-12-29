@@ -29,6 +29,7 @@ preview:
   service: docs
 kendor:
   category: Project
+  logos: [dbt, postgres]
   title: dbt + PostgreSQL
   entryFile: models/marts/customer_revenue.sql
   order: 11

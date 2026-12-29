@@ -28,6 +28,7 @@ kendor:
   difficulty: medium
   description: "Take over a flaky Playwright suite: make it reliable, catch the bug it missed and cover checkout."
   category: QA and test automation
+  logos: [node, javascript]
   tags: [playwright, testing, javascript, qa, e2e]
   order: 13
   estimatedMinutes: 45

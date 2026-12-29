@@ -20,6 +20,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [expo, typescript]
   title: Expo web (TypeScript)
   entryFile: src/OrdersScreen.tsx
   order: 11

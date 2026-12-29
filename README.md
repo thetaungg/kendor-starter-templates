@@ -5,7 +5,7 @@ Every project a Kendor challenge can start from, **one folder per template** at
 never serves them from GitHub directly.
 
 A template is self-defining: its `kendor.yaml` runs it, and the `kendor:` block describes it in the
-builder (`title`, `type`, `category`, `order`, `entryFile`, `readonlyPaths`, `solutionDir`).
+builder (`title`, `type`, `category`, `order`, `entryFile`, `readonlyPaths`, `solutionDir`, `logos`).
 
 - **Projects** (`category: Project`) are runnable apps with no brief, such as `node/vite-tsx`,
   `php/laravel` or `python/fastapi`. Each language's `single-file` project is the default for
@@ -16,6 +16,30 @@ builder (`title`, `type`, `category`, `order`, `entryFile`, `readonlyPaths`, `so
   candidate's files.
 
 Templates are **source-only**: no `node_modules/` or `vendor/`. The sandbox installs dependencies.
+
+## Cards: covers and logos
+
+Each template's card in Kendor is drawn from its own folder.
+
+**Challenges** have a picture at `.kendor/cover.svg`. To make one, copy another challenge's cover,
+change the shapes and open the file in a browser to see it:
+
+- `viewBox="0 0 360 210"`, with the SVG `xmlns` on the root, 8 KB at most.
+- One big object that tells the story (a life ring for a rescue, a plug for an integration), centred
+  on a strong flat background, in two to four colours. Pick a background the others don't use.
+- Plain shapes only: no text, scripts, images or links.
+
+**Projects** need no picture: their card shows `kendor.logos`, one to three names, the main tool
+first. A challenge's card shows them small, next to its length.
+
+```yaml
+kendor:
+    logos: [react, node, postgres]
+```
+
+The names Kendor knows are in `packages/runtime-config/src/logos.ts` in the Kendor repo. The seed
+stops with a message when a cover breaks a rule or a logo name is unknown. Candidates never get the
+cover in their files.
 
 ## Publishing changes
 

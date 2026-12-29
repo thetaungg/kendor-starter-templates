@@ -24,6 +24,7 @@ kendor:
   difficulty: easy
   description: "A pandas job that loads messy CSVs into PostgreSQL failed overnight: get it loading the right rows again."
   category: Data
+  logos: [python, pandas, postgres]
   tags: [python, pandas, sql, postgres, etl, data-engineering]
   order: 20
   estimatedMinutes: 45

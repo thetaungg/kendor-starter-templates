@@ -21,6 +21,7 @@ kendor:
   difficulty: hard
   description: "Scale a Docker Compose job queue to three workers without losing or repeating jobs."
   category: Backend
+  logos: [docker, node, valkey]
   tags: [docker, compose, queues, distributed-systems, valkey]
   entryFile: app/worker.js
   order: 30

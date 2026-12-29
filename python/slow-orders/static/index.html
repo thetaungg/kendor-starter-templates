@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Orders</title>
+        <style>
+            body { max-width: 1000px; margin: 32px auto; padding: 0 20px; font: 15px/1.5 system-ui, sans-serif; color: #23301f; background: #f6f7f1; }
+            form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+            label { display: grid; font-size: 13px; }
+            input, button { padding: 8px 12px; border: 1px solid #b7bfa9; border-radius: 8px; font: inherit; background: #fff; }
+            button { cursor: pointer; }
+            #timing { font-weight: 600; }
+            div { overflow-x: auto; background: #fff; border-radius: 12px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 6px 14px; border-bottom: 1px solid #e8ebe0; text-align: left; white-space: nowrap; }
+        </style>
+    </head>
+    <body>
+        <h1>Orders</h1>
+        <form>
+            <label>Customer email <input name="email" type="email" placeholder="customer777@example.com" /></label>
+            <label>Day <input name="day" type="date" /></label>
+            <label>Page <input name="page" type="number" min="1" value="1" /></label>
+            <button>Show</button>
+        </form>
+        <p id="timing" role="status"></p>
+        <div><table>
+            <thead><tr><th>Order</th><th>Created</th><th>Customer</th><th>Email</th><th>Status</th><th>Lines</th><th>Total</th></tr></thead>
+            <tbody></tbody>
+        </table></div>
+        <script>
+            const form = document.querySelector('form');
+            const timing = document.querySelector('#timing');
+            const body = document.querySelector('tbody');
+
+            async function show() {
+                const query = new URLSearchParams();
+
+                for (const [name, value] of new FormData(form)) if (value) query.set(name, value);
+
+                timing.textContent = 'Loading…';
+
+                const response = await fetch(`api/orders?${query}`);
+                const result = await response.json();
+
+                timing.textContent = `${result.took_ms} ms, ${result.queries} queries`;
+                body.replaceChildren();
+
+                for (const order of result.orders) {
+                    const row = body.insertRow();
+                    const cells = [order.id, order.created_at.slice(0, 16).replace('T', ' '), order.customer, order.email, order.status, order.lines, `€${(order.total_cents / 100).toFixed(2)}`];
+
+                    for (const cell of cells) row.insertCell().textContent = cell;
+                }
+            }
+
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                show();
+            });
+
+            show();
+        </script>
+    </body>
+</html>

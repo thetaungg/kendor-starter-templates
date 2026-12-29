@@ -25,6 +25,7 @@ preview:
   service: lab
 kendor:
   category: Project
+  logos: [jupyter, duckdb]
   title: Jupyter + DuckDB
   entryFile: explore.ipynb
   order: 12

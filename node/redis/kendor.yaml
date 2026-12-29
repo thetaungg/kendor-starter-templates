@@ -26,6 +26,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [express, redis]
   title: Express + Redis 8 (search)
   entryFile: src/app.js
   order: 4

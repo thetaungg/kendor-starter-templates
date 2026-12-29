@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Parcelry deliveries</title>
+        <style>
+            body { max-width: 1000px; margin: 32px auto; padding: 0 20px; font: 15px/1.5 system-ui, sans-serif; color: #1c2333; background: #f5f6f9; }
+            header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+            h1 { flex: 1; margin: 0; font-size: 24px; }
+            select, button { padding: 8px 12px; border: 1px solid #b9c0d0; border-radius: 8px; font: inherit; background: #fff; }
+            button { cursor: pointer; }
+            div { overflow-x: auto; background: #fff; border-radius: 12px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 8px 14px; border-bottom: 1px solid #e6e9f0; text-align: left; white-space: nowrap; }
+            .delivered { color: #14713d; } .failed { color: #b3261e; } .pending { color: #8a5a00; }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Webhook deliveries</h1>
+            <select id="customer" aria-label="Customer"><option>halden</option><option>fjordkaffe</option><option>studio-nord</option></select>
+            <button id="test">Send a test event</button>
+        </header>
+        <div><table>
+            <thead><tr><th>Event</th><th>Created</th><th>Status</th><th>Answer</th><th>Tries</th><th></th></tr></thead>
+            <tbody></tbody>
+        </table></div>
+        <script>
+            const customer = document.querySelector('#customer');
+            const body = document.querySelector('tbody');
+
+            async function show() {
+                const response = await fetch(`api/deliveries?customer=${customer.value}`);
+                body.replaceChildren();
+
+                for (const delivery of await response.json()) {
+                    const row = body.insertRow();
+
+                    row.insertCell().textContent = delivery.event_id;
+                    row.insertCell().textContent = new Date(delivery.created_at).toLocaleString();
+
+                    const status = row.insertCell();
+                    status.textContent = delivery.status;
+                    status.className = delivery.status;
+
+                    row.insertCell().textContent = delivery.last_status_code ?? 'none';
+                    row.insertCell().textContent = delivery.attempts;
+
+                    const retry = document.createElement('button');
+                    retry.textContent = 'Retry';
+                    retry.ariaLabel = `Retry ${delivery.event_id}`;
+                    retry.addEventListener('click', async () => {
+                        await fetch(`api/deliveries/${delivery.id}/retry`, { method: 'POST' });
+                        show();
+                    });
+                    row.insertCell().append(retry);
+                }
+            }
+
+            customer.addEventListener('change', show);
+
+            document.querySelector('#test').addEventListener('click', async () => {
+                await fetch('api/events', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customer: customer.value,
+                        type: 'shipment.updated',
+                        data: { tracking_number: 'PX-TEST', status: 'in_transit' },
+                    }),
+                });
+                show();
+            });
+
+            show();
+        </script>
+    </body>
+</html>

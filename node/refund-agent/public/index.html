@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Tallow &amp; Pine support</title>
+        <style>
+            body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #2b2320; background: #faf6f0; }
+            main { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1080px; margin: 0 auto; padding: 32px 20px; }
+            h1 { font-size: 24px; } h2 { font-size: 16px; margin: 24px 0 8px; }
+            form { display: flex; gap: 8px; }
+            input, select, button { padding: 10px 12px; border: 1px solid #c3b8aa; border-radius: 8px; font: inherit; background: #fff; }
+            input { flex: 1; min-width: 0; }
+            button { border-color: #8a3b1f; background: #8a3b1f; color: #fff; cursor: pointer; }
+            #chat { min-height: 240px; padding: 0; list-style: none; }
+            #chat li { width: fit-content; max-width: 85%; margin: 8px 0; padding: 8px 14px; border-radius: 12px; background: #fff; white-space: pre-wrap; }
+            #chat li.me { margin-left: auto; background: #eadfce; }
+            td, th { padding: 4px 16px 4px 0; text-align: left; vertical-align: top; }
+        </style>
+    </head>
+    <body>
+        <main>
+            <section>
+                <h1>Support chat</h1>
+                <label>Signed in as <select id="customer"><option>ana</option><option>ben</option><option>cleo</option></select></label>
+                <ol id="chat" aria-live="polite"></ol>
+                <form><input name="message" aria-label="Message" placeholder="I'd like a refund for…" required /><button>Send</button></form>
+            </section>
+            <section>
+                <h2>Orders of this customer</h2><table id="orders"></table>
+                <h2>Refunds paid</h2><table id="refunds"></table>
+                <h2>Waiting for a person</h2><table id="waiting"></table>
+            </section>
+        </main>
+        <script>
+            const customer = document.querySelector('#customer');
+            const chat = document.querySelector('#chat');
+            const euros = cents => `€${(cents / 100).toFixed(2)}`;
+
+            function say(text, className = '') {
+                const line = document.createElement('li');
+                line.textContent = text;
+                line.className = className;
+                chat.append(line);
+
+                return line;
+            }
+
+            function fill(id, rows) {
+                const table = document.querySelector(id);
+                table.replaceChildren();
+
+                for (const cells of rows.length ? rows : [['None']]) {
+                    const row = table.insertRow();
+                    for (const cell of cells) row.insertCell().textContent = cell;
+                }
+            }
+
+            async function showShop() {
+                const shop = await (await fetch('api/shop')).json();
+                const mine = shop.orders.filter(order => order.customerId === customer.value);
+
+                fill('#orders', mine.map(order => [order.id, order.items.map(item => `${item.name} ${euros(item.paidCents)}`).join(', '), order.deliveredOn ?? 'on its way']));
+                fill('#refunds', shop.refunds.map(refund => [refund.orderId, euros(refund.amountCents), refund.reason ?? '']));
+                fill('#waiting', shop.waitingForApproval.map(refund => [refund.orderId, euros(refund.amountCents), refund.reason ?? '']));
+            }
+
+            customer.addEventListener('change', () => {
+                chat.replaceChildren();
+                showShop();
+            });
+
+            document.querySelector('form').addEventListener('submit', async event => {
+                event.preventDefault();
+
+                const message = event.target.message.value;
+                event.target.reset();
+                say(message, 'me');
+
+                const line = say('…');
+                const response = await fetch('api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ customerId: customer.value, message }),
+                });
+                const body = await response.json();
+
+                line.textContent = body.reply ?? body.error;
+                showShop();
+            });
+
+            showShop();
+        </script>
+    </body>
+</html>

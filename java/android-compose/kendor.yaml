@@ -17,6 +17,7 @@ services:
       command: rm -rf app/build/test-results; sh ./gradlew -q :app:testDebugUnitTest --continue 1>&2; kendor-junit-tap 'app/build/test-results/testDebugUnitTest/*.xml'
 kendor:
   category: Project
+  logos: [compose, kotlin]
   title: Android (Kotlin, Compose)
   entryFile: app/src/main/java/com/example/orders/OrdersScreen.kt
   order: 2

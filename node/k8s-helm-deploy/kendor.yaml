@@ -22,6 +22,7 @@ kendor:
   difficulty: medium
   description: "Finish a Helm chart and deploy a small service to the sandbox's Kubernetes cluster."
   category: DevOps
+  logos: [kubernetes, helm, docker]
   tags: [kubernetes, helm, docker, k3s, devops]
   entryFile: chart/templates/deployment.yaml
   order: 40

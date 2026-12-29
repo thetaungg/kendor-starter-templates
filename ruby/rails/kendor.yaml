@@ -26,6 +26,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [rails, postgres]
   title: Rails + PostgreSQL
   entryFile: app/controllers/todos_controller.rb
   order: 0

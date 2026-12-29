@@ -31,6 +31,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [typescript, postgres]
   title: TypeScript + pgvector RAG
   entryFile: src/app.ts
   order: 3

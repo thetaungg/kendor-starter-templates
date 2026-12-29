@@ -23,6 +23,7 @@ kendor:
   difficulty: medium
   description: "A first session with a new customer: turn a vague request into a working view on their API, answering their messages as you go."
   category: Customer engineering
+  logos: [node, typescript]
   tags: [typescript, express, integration, api, forward-deployed]
   order: 12
   estimatedMinutes: 60

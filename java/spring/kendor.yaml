@@ -25,6 +25,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [spring, java]
   title: Spring Boot
   entryFile: src/main/java/com/example/demo/GreetingController.java
   order: 0

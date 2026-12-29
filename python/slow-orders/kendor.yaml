@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Backend challenge about PostgreSQL: a page that got slow as the data grew. db/seed.sql makes 200,000
+# orders and 1,000,000 order lines once, when the database is created. New files in migrations/ run on every
+# install and before the tests.
+version: 1
+runtime:
+  type: python
+  version: "3.12"
+databases:
+  - type: postgres
+    version: "18"
+    init: db/seed.sql
+install:
+  commands:
+    - pip install --user -r requirements.txt
+    - python migrate.py
+services:
+  app:
+    dev:
+      # --reload (watchfiles, from uvicorn[standard]) so edits are reflected live in the preview.
+      command: uvicorn main:app --host $HOST --port $PORT --reload
+      port: 8000
+    test:
+      command: pytest --tap-stream
+preview:
+  service: app
+requests:
+  - name: First page
+    method: GET
+    url: /api/orders
+  - name: Orders of one customer
+    method: GET
+    url: /api/orders?email=customer777@example.com
+kendor:
+  type: CODING
+  title: "The orders page got slow"
+  difficulty: medium
+  description: "It was fast with a thousand orders and has 200,000 now. Find where the time goes in PostgreSQL and bring it down without changing the answers."
+  category: Backend
+  logos: [python, fastapi, postgres]
+  tags: [python, fastapi, postgres, sql, performance, indexes, backend]
+  order: 19
+  estimatedMinutes: 45
+  entryFile: README.md
+  readonlyPaths:
+    - test_orders.py
+    - conftest.py
+    - db/
+  solutionDir: .solution

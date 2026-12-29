@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# AI engineer challenge: a support agent with a refund tool that trusts whatever the model asks for. The
+# tests script the model's side of the conversation, so they need no key; the app calls Claude through
+# Kendor's gateway on the organisation's keys (`ai.app`). TypeScript runs straight from .ts.
+version: 1
+runtime:
+  type: node
+  version: "22"
+ai:
+  app: true
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      # The folder, not the file: editors like Claude Code save by swapping the file, which a file watch loses.
+      command: node --watch-path=src src/server.ts
+      port: 3000
+    test:
+      command: node --test
+preview:
+  service: app
+kendor:
+  type: CODING
+  title: "The refund agent pays out too much"
+  difficulty: medium
+  description: "A support agent can issue refunds, and customers have learned to talk it into more. Make it safe without making it useless."
+  category: AI engineering
+  logos: [node, typescript]
+  tags: [typescript, node, llm, agents, tool-use, guardrails, prompt-injection, ai-engineer]
+  order: 16
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - test/
+    - testing/
+    - data/
+  solutionDir: .solution

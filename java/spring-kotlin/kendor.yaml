@@ -25,6 +25,7 @@ preview:
   service: app
 kendor:
   category: Project
+  logos: [spring, kotlin]
   title: Spring Boot (Kotlin)
   entryFile: src/main/kotlin/com/example/demo/HelloController.kt
   order: 1

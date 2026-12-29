@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Northwind Bikes help</title>
+        <style>
+            body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 16px/1.5 system-ui, sans-serif; color: #1d2b2a; background: #f7f5f0; }
+            form { display: flex; gap: 8px; }
+            input { flex: 1; min-width: 0; padding: 12px; border: 1px solid #b9b4a6; border-radius: 8px; font: inherit; }
+            button { padding: 12px 18px; border: 0; border-radius: 8px; background: #17594a; color: #fff; font: inherit; cursor: pointer; }
+            h2 { margin: 32px 0 8px; font-size: 16px; }
+            #answer { white-space: pre-wrap; }
+            li { margin-bottom: 14px; overflow-wrap: anywhere; }
+            li b { display: block; }
+        </style>
+    </head>
+    <body>
+        <h1>How can we help?</h1>
+        <form>
+            <input name="q" aria-label="Your question" value="How long do I have to return a bike?" required maxlength="500" />
+            <button>Ask</button>
+        </form>
+        <h2>Answer</h2>
+        <p id="answer" role="status">Ask a question to start.</p>
+        <h2>What the bot found</h2>
+        <ol id="passages"></ol>
+        <script>
+            const answer = document.querySelector('#answer');
+            const list = document.querySelector('#passages');
+
+            document.querySelector('form').addEventListener('submit', async event => {
+                event.preventDefault();
+
+                const question = new FormData(event.target).get('q');
+
+                answer.textContent = 'Thinking…';
+                list.replaceChildren();
+
+                const found = await fetch(`api/search?q=${encodeURIComponent(question)}`);
+
+                for (const passage of await found.json()) {
+                    const item = document.createElement('li');
+                    const source = document.createElement('b');
+
+                    source.textContent = `${passage.source} (score ${Math.round(passage.score * 100) / 100})`;
+                    item.append(source, passage.text);
+                    list.append(item);
+                }
+
+                const response = await fetch('api/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question }),
+                });
+                const body = await response.json();
+
+                answer.textContent = response.ok ? body.answer : body.detail;
+            });
+        </script>
+    </body>
+</html>
