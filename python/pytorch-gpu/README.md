@@ -1,6 +1,6 @@
 # PyTorch on a GPU (Python)
 
-A small PyTorch classifier that trains on the sandbox's own NVIDIA GPU: a T4G with 16 GB.
+A small PyTorch classifier that trains on the sandbox's own NVIDIA GPU: a T4 with 16 GB.
 
 ```bash
 nvidia-smi                       # the GPU, its memory and what runs on it
