@@ -22,7 +22,7 @@ def test_accuracy_counts_the_right_answers():
 
 def test_learns_the_made_up_data():
     torch.manual_seed(0)
-    points, labels = make_data(samples=2000, features=8, classes=3)
+    points, labels = make_data(samples=2000, features=8, classes=3, spread=3.0)
     model = Classifier(features=8, classes=3, hidden=32)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-2)
 
