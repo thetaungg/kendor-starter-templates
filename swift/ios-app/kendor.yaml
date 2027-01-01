@@ -11,7 +11,7 @@ services:
   app: {}
 kendor:
   category: Project
-  logos: [swift, apple]
+  logos: [swift]
   title: iPhone app (SwiftUI)
   entryFile: Orders/OrdersView.swift
   order: 11
