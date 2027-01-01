@@ -14,6 +14,7 @@
 - One delivery is sent at a time. Without an answer the same one goes again, with the same id, so there's one text.
 - The screen shows the depot's stops with the driver's own marks on top, so a refresh can't take a tick away.
 - What the depot refuses leaves the queue and is shown at the stop, so it doesn't hold up the rest.
+- It's saved under a new name, because phones that update still have the old app's data in another shape.
 
 ## What I'd do next
 

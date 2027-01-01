@@ -27,7 +27,8 @@ interface Saved {
     problems: Problem[];
 }
 
-const STORAGE_KEY = 'round';
+// Not `round`: phones still have the old app's stops under that name, in another shape.
+const STORAGE_KEY = 'round-v2';
 const RETRY_MS = 5_000;
 
 function newId(): string {
