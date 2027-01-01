@@ -24,7 +24,7 @@ struct OrderRow: View {
         HStack {
             Text(order.customer)
             Spacer()
-            Text(order.total, format: .currency(code: "USD").locale(Locale(identifier: "en_US")))
+            Text(order.total, format: .currency(code: "USD"))
                 .monospacedDigit()
         }
     }
