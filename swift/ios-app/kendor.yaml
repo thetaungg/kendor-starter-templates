@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# An iPhone app in SwiftUI. `sandbox.ios` puts an iPhone beside the sandbox. Kendor builds the Xcode project on a Mac and
+# opens the app on the iPhone, and builds it again after every edit, so no service runs in the sandbox itself.
+version: 1
+runtime:
+  type: swift
+  version: "6.4"
+sandbox:
+  ios: true
+services:
+  app: {}
+kendor:
+  category: Project
+  logos: [swift, apple]
+  title: iPhone app (SwiftUI)
+  entryFile: Orders/OrdersView.swift
+  order: 11
