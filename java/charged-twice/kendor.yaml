@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Android challenge: a checkout that charges people twice. The server is part of the app (server/), so it works
+# without a network and loses answers on purpose. `sandbox.android` puts a phone beside the code.
+version: 1
+runtime:
+  type: java
+  version: "21"
+sandbox:
+  android: true
+services:
+  app:
+    dev:
+      command: ./gradlew installDebug
+    test:
+      # Old reports go first so a failed build can't show the last run's results. Gradle's output goes to
+      # stderr; only the TAP is read.
+      command: rm -rf app/build/test-results; sh ./gradlew -q :app:testDebugUnitTest --continue 1>&2; kendor-junit-tap 'app/build/test-results/testDebugUnitTest/*.xml'
+kendor:
+  type: CODING
+  title: "I was charged twice"
+  difficulty: medium
+  description: "A bakery's Android app charges people twice on a weak connection, when they tap again or turn the phone. Find out why and make paying safe."
+  category: Mobile
+  logos: [compose, kotlin]
+  tags: [android, kotlin, compose, mobile, payments, offline, testing]
+  order: 25
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - app/src/main/java/com/example/bakery/server/
+    - app/src/test/
+    - docs/
+  solutionDir: .solution

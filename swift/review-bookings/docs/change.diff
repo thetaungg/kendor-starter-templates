@@ -1,0 +1,125 @@
+diff --git a/App/Bookings/BookingsView.swift b/App/Bookings/BookingsView.swift
+--- a/App/Bookings/BookingsView.swift
++++ b/App/Bookings/BookingsView.swift
+@@ -3,6 +3,8 @@ import SwiftUI
+ struct BookingsView: View {
+     let list: BookingList
+ 
++    @State private var text = ""
++
+     var body: some View {
+         NavigationStack {
+             List {
+@@ -10,11 +12,19 @@ struct BookingsView: View {
+                     Text(message).foregroundStyle(.red)
+                 }
+ 
+-                ForEach(list.bookings) { booking in
+-                    BookingRow(booking: booking)
++                Section("\(list.arrivedCount) of \(list.totalCount) arrived") {
++                    ForEach(Array(list.bookings.enumerated()), id: \.offset) { _, booking in
++                        BookingRow(booking: booking) {
++                            Task { await list.markArrived(booking.id) }
++                        }
++                    }
+                 }
+             }
+             .navigationTitle("Tonight")
++            .searchable(text: $text, prompt: "Name or phone number")
++            .onChange(of: text) {
++                Task { await list.search(text) }
++            }
+             .task { await list.load() }
+         }
+     }
+@@ -22,6 +32,7 @@ struct BookingsView: View {
+ 
+ struct BookingRow: View {
+     let booking: Booking
++    let onArrived: () -> Void
+ 
+     var body: some View {
+         HStack {
+@@ -34,6 +45,16 @@ struct BookingRow: View {
+                     .font(.subheadline)
+                     .foregroundStyle(.secondary)
+             }
++
++            Spacer()
++
++            if let arrivedText = booking.arrivedText {
++                Label(arrivedText, systemImage: "checkmark")
++                    .foregroundStyle(.green)
++            } else {
++                Button("Arrived", action: onArrived)
++                    .buttonStyle(.bordered)
++            }
+         }
+     }
+ }
+diff --git a/App/Bookings/Model/Booking.swift b/App/Bookings/Model/Booking.swift
+--- a/App/Bookings/Model/Booking.swift
++++ b/App/Bookings/Model/Booking.swift
+@@ -10,14 +10,13 @@ struct Booking: Identifiable, Equatable, Sendable {
+ 
+ extension Booking {
+     var timeText: String { clock(time) }
++
++    var arrivedText: String? { arrivedAt.map(clock) }
+ }
+ 
+-/// On a 24-hour clock in the restaurant, wherever the phone thinks it is.
+ private func clock(_ date: Date) -> String {
+     let formatter = DateFormatter()
+-    formatter.locale = Locale(identifier: "en_US_POSIX")
+-    formatter.timeZone = Restaurant.timeZone
+-    formatter.dateFormat = "HH:mm"
++    formatter.dateFormat = "hh:mm"
+ 
+     return formatter.string(from: date)
+ }
+diff --git a/App/Bookings/Model/BookingList.swift b/App/Bookings/Model/BookingList.swift
+--- a/App/Bookings/Model/BookingList.swift
++++ b/App/Bookings/Model/BookingList.swift
+@@ -16,6 +16,10 @@ final class BookingList {
+         self.api = api
+     }
+ 
++    var arrivedCount: Int { bookings.filter { $0.arrivedAt != nil }.count }
++
++    var totalCount: Int { bookings.count }
++
+     func load() async {
+         do {
+             bookings = try await api.bookings(matching: "")
+@@ -24,4 +28,30 @@ final class BookingList {
+             message = "The bookings couldn't be loaded."
+         }
+     }
++
++    /// Searches while the host types.
++    func search(_ text: String) async {
++        if let found = try? await api.bookings(matching: text) {
++            bookings = found
++        }
++    }
++
++    /// Shows the guests as arrived right away, and takes it back if it couldn't be saved.
++    func markArrived(_ id: Booking.ID) async {
++        guard let index = bookings.firstIndex(where: { $0.id == id }) else { return }
++
++        let now = Date.now
++        bookings[index].arrivedAt = now
++
++        do {
++            try await api.setArrived(id, at: now)
++        } catch {
++            bookings[index].arrivedAt = nil
++        }
++    }
++
++    /// For a tap by mistake: the guests haven't arrived after all.
++    func undoArrived(_ id: Booking.ID) async {
++        // TODO: Priya is on holiday, this one is yours.
++    }
+ }

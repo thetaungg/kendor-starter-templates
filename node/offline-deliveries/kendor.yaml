@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# Expo challenge: a driver's app that loses deliveries without signal. The depot is part of the app (server/), so its
+# signal can be turned off. For an iPhone instead: `sandbox: { ios: true }`, `npx expo start` with `port: 8081`, and no
+# java toolchain.
+version: 1
+runtime:
+  type: node
+  version: "24"
+toolchains:
+  - type: java
+    version: "21"
+sandbox:
+  android: true
+services:
+  app:
+    install:
+      commands:
+        - npm ci
+    dev:
+      command: npx expo start --android
+    test:
+      # Jest's own output goes to stderr; only the TAP is read.
+      command: rm -f /tmp/jest.xml; JEST_JUNIT_OUTPUT_FILE=/tmp/jest.xml npx jest --reporters=default --reporters=jest-junit 1>&2; kendor-junit-tap /tmp/jest.xml
+kendor:
+  type: CODING
+  title: "The driver's deliveries disappeared"
+  difficulty: medium
+  description: "An Expo app for parcel drivers forgets deliveries made without signal. Keep them safe on the phone, send them once, and show the driver what's waiting."
+  category: Mobile
+  logos: [expo, react, typescript]
+  tags: [react-native, expo, typescript, mobile, offline, async, testing]
+  order: 26
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - server/
+    - __tests__/
+    - docs/
+  solutionDir: .solution

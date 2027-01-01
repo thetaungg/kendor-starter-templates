@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://kendor.dev/config-schema/v1
+# iPhone challenge: review a teammate's change to a SwiftUI app, fix it and finish it. Kendor builds the Xcode project on
+# a Mac. Package.swift is only for the tests, which run the app's model in the sandbox.
+version: 1
+runtime:
+  type: swift
+  version: "6.4"
+sandbox:
+  ios: true
+services:
+  app:
+    test:
+      command: kendor-swift-tap
+kendor:
+  type: CODING
+  title: "Review this change, then finish it"
+  difficulty: medium
+  description: "A teammate's AI-written change to a restaurant's SwiftUI app looks fine and isn't. Review it, fix what can't wait, and add the missing undo."
+  category: Mobile
+  logos: [swift]
+  tags: [ios, swift, swiftui, mobile, code-review, concurrency, testing]
+  order: 27
+  estimatedMinutes: 60
+  entryFile: README.md
+  readonlyPaths:
+    - App/Bookings/Model/Server/
+    - Tests/
+    - docs/
+  solutionDir: .solution
