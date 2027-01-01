@@ -13,11 +13,14 @@ final class BookingList {
     }
 
     /// Something the host should know.
-    private(set) var message: String?
+    var message: String? { saveMessage ?? loadMessage }
 
     private var all: [Booking] = []
     private var found: Set<Booking.ID>?
     private var latestSearch = 0
+    private var loadMessage: String?
+    // On its own, so the answer to a search can't wipe it before the host has read it.
+    private var saveMessage: String?
     private var saving: Set<Booking.ID> = []
 
     private let api: BookingsAPI
@@ -34,9 +37,9 @@ final class BookingList {
     func load() async {
         do {
             all = try await api.bookings(matching: "")
-            message = nil
+            loadMessage = nil
         } catch {
-            message = "The bookings couldn't be loaded."
+            loadMessage = "The bookings couldn't be loaded."
         }
     }
 
@@ -52,11 +55,11 @@ final class BookingList {
 
             addMissing(answer)
             found = text.isEmpty ? nil : Set(answer.map(\.id))
-            message = nil
+            loadMessage = nil
         } catch {
             guard search == latestSearch else { return }
 
-            message = "The search didn't work. Check the wifi and try again."
+            loadMessage = "The search didn't work. Check the wifi and try again."
         }
     }
 
@@ -78,13 +81,13 @@ final class BookingList {
 
         saving.insert(id)
         show(id, arrivedAt: time)
-        message = nil
+        saveMessage = nil
 
         do {
             try await api.setArrived(id, at: time)
         } catch {
             show(id, arrivedAt: before)
-            message = "\(booking.name) couldn't be saved. Please try again."
+            saveMessage = "\(booking.name) couldn't be saved. Please try again."
         }
 
         saving.remove(id)

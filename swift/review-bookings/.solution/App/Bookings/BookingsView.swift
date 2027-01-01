@@ -52,8 +52,11 @@ struct BookingRow: View {
             Spacer()
 
             if let arrivedText = booking.arrivedText {
-                Label(arrivedText, systemImage: "checkmark")
-                    .foregroundStyle(.green)
+                HStack(spacing: 4) {
+                    Image(systemName: "checkmark")
+                    Text(arrivedText).monospacedDigit()
+                }
+                .foregroundStyle(.green)
 
                 Button("Undo", action: onUndo)
                     .buttonStyle(.borderless)
