@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://kendor.dev/config-schema/v1
-# PyTorch on the sandbox's own NVIDIA GPU. Python comes with the CPU build of PyTorch; where the sandbox has
+# PyTorch on the sandbox's NVIDIA GPU. Python comes with the CPU build of PyTorch; where the sandbox has
 # a GPU, the install adds the CUDA build of the same version, so the code and tests run on either.
 version: 1
 runtime:
